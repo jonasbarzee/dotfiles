@@ -1,0 +1,24 @@
+output "eDP-1" {
+    mode 1920x1080@59.997 
+    position 0,0 
+    scale 1
+    alias $LAPTOP 
+}
+
+output "Dell Inc. DELL U2212HM PF48H19J0J8L" {
+    mode 1920x1080@60.00
+    position -1280,0
+    transform 90
+    alias $HOME-VERTICAL
+} 
+
+profile laptop_only {
+    output $LAPTOP
+}
+
+profile home_vertical_second_monitor {
+    output $LAPTOP
+    output $HOME-VERTICAL
+}
+
+

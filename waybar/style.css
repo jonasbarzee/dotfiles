@@ -1,0 +1,211 @@
+* {
+  border: none;
+  border-radius: 4px;
+  /* `ttf-font-awesome` is required to be installed for icons */
+  font-family: "Roboto Mono Medium", Helvetica, Arial, sans-serif;
+
+  /* adjust font-size value to your liking: */
+  font-size: 10px;
+
+  min-height: 0;
+}
+
+/*
+ * --primary-background-white #CCCCCC
+ * --secondary-background-white #B0ADAB
+ * --tertiary-background-white #F0F0F0
+ * --primary-black-text #474747
+ * --secondary-black-text #333333
+ * 
+*/
+
+window#waybar {
+  background-color: transparent;
+  color: #FFFFFF;
+}
+
+#workspaces button {
+  color: #FFFFFF;
+  box-shadow: inset 0 -3px transparent;
+}
+
+#workspaces button:hover {
+  background: #B0ADAB;
+  box-shadow: inset 0 -3px #474747;
+}
+
+#workspaces button.focused {
+  background-color: #FF0000;
+}
+
+#workspaces button.urgent {
+  background-color: #eb4d4b;
+}
+
+#mode {
+  background-color: #333333;
+}
+
+#clock,
+#battery,
+#cpu,
+#memory,
+#temperature,
+#backlight,
+#network,
+#pulseaudio,
+#custom-media,
+#tray,
+#mode,
+#idle_inhibitor,
+#mpd {
+  padding: 0 10px;
+  margin: 6px 3px;
+  color: #474747;
+}
+
+#window,
+#workspaces {
+  margin: 0 4px;
+}
+
+/* If workspaces is the leftmost module, omit left margin */
+.modules-left > widget:first-child > #workspaces {
+  margin-left: 0;
+}
+
+/* If workspaces is the rightmost module, omit right margin */
+.modules-right > widget:last-child > #workspaces {
+  margin-right: 0;
+}
+
+#clock {
+  background-color: #474747;
+  color: #CCCCCC;
+}
+
+#battery {
+  background-color: #474747;
+  color: #CCCCCC;
+}
+
+#battery.charging {
+  color: #a8f090;
+  background-color: #474747;
+}
+
+@keyframes blink {
+  to {
+    background-color: #ffffff;
+    color: #474747;
+  }
+}
+
+#battery.critical:not(.charging) {
+  background-color: #f53c3c;
+  color: #ffffff;
+  animation-name: blink;
+  animation-duration: 0.5s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+label:focus {
+  background-color: #474747;
+}
+
+#cpu {
+  background-color: #474747;
+  color: #CCCCCC;
+}
+
+#memory {
+  background-color: #474747;
+  color: #CCCCCC;
+}
+
+#backlight {
+  background-color: #474747;
+  color: #CCCCCC;
+}
+
+#network {
+  background-color: #474747;
+  color: #CCCCCC;
+}
+
+#network.disconnected {
+  background-color: #f53c3c;
+}
+
+#pulseaudio {
+  background-color: #474747;
+  color: #CCCCCC;
+}
+
+#pulseaudio.muted {
+  background-color: #474747;
+  color: #CCCCCC;
+}
+
+#custom-media {
+  background-color: #66cc99;
+  color: #2a5c45;
+  min-width: 100px;
+}
+
+#custom-media.custom-spotify {
+  background-color: #66cc99;
+}
+
+#custom-media.custom-vlc {
+  background-color: #ffa000;
+}
+
+#temperature {
+  background-color: #f0932b;
+}
+
+#temperature.critical {
+  background-color: #eb4d4b;
+}
+
+#tray {
+  background-color: #2980b9;
+}
+
+#idle_inhibitor {
+  background-color: #333333;
+  color: #474747;
+}
+
+#idle_inhibitor.activated {
+  background-color: #F0F0F0;
+  color: #474747;
+}
+
+#mpd {
+  background-color: #66cc99;
+  color: #2a5c45;
+}
+
+#mpd.disconnected {
+  background-color: #f53c3c;
+}
+
+#mpd.stopped {
+  background-color: #90b1b1;
+}
+
+#mpd.paused {
+  background-color: #51a37a;
+}
+
+#language {
+  background: #474747;
+  color: #CCCCCC;
+  padding: 0 5px;
+  margin: 6px 3px;
+  min-width: 16px;
+}

@@ -1,0 +1,113 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# Your configuration would look something like:
+# format = """
+# $username$hostname$directory$fill$time$os
+# $character"""
+
+format = """
+[](eink_white)\
+$os\
+$username\
+[](bg:eink_light fg:eink_white)\
+$directory\
+[](fg:eink_light bg:eink_mid)\
+$git_branch\
+$git_status\
+[](fg:eink_mid bg:eink_dark)\
+$c\
+$cpp\
+$rust\
+$golang\
+$nodejs\
+$php\
+$java\
+$kotlin\
+$haskell\
+$python\
+[](fg:eink_dark bg:eink_mid)\
+$docker_context\
+$conda\
+$pixi\
+[](fg:eink_mid bg:eink_dark)\
+$time\
+[ ](fg:eink_dark)\
+$line_break$character"""
+
+palette = 'eink'
+
+[palettes.eink]
+eink_white = '#F0F0F0'  # Brightest - OS/User
+# eink_light = '#CCCCCC'  # Light Grey - Directory
+eink_light = '#DDDDDD'  # Light Grey - Directory
+eink_mid   = '#474747'  # Medium Grey - Git/Context
+eink_dark  = '#333333'  # Deep Grey - Languages/Time
+eink_text_dark = '#333333' # Text on light backgrounds
+# eink_text_light = '#CCCCCC' # Text on dark backgrounds
+eink_text_light = '#DDDDDD' # Text on dark backgrounds
+
+[os]
+disabled = false
+style = "bg:eink_white fg:eink_text_dark"
+
+[os.symbols]
+Arch = "󰣇"
+# (Other symbols remain same as your original config)
+
+[username]
+show_always = true
+style_user = "bg:eink_white fg:eink_text_dark"
+style_root = "bg:eink_white fg:eink_text_dark"
+format = '[ $user ]($style)'
+
+[directory]
+style = "fg:eink_text_dark bg:eink_light"
+format = "[ $path ]($style)"
+truncation_length = 3
+truncation_symbol = "…/"
+
+[git_branch]
+symbol = ""
+style = "bg:eink_mid"
+format = '[[ $symbol $branch ](fg:eink_text_light bg:eink_mid)]($style)'
+
+[git_status]
+style = "bg:eink_mid"
+format = '[[($all_status$ahead_behind )](fg:eink_text_light bg:eink_mid)]($style)'
+
+[nodejs]
+symbol = ""
+style = "bg:eink_dark"
+format = '[[ $symbol( $version) ](fg:eink_text_light bg:eink_dark)]($style)'
+
+[c]
+symbol = " "
+style = "bg:eink_dark"
+format = '[[ $symbol( $version) ](fg:eink_text_light bg:eink_dark)]($style)'
+
+[rust]
+symbol = ""
+style = "bg:eink_dark"
+format = '[[ $symbol( $version) ](fg:eink_text_light bg:eink_dark)]($style)'
+
+[python]
+symbol = ""
+style = "bg:eink_dark"
+format = '[[ $symbol( $version) ](fg:eink_text_light bg:eink_dark)]($style)'
+
+[docker_context]
+symbol = ""
+style = "bg:eink_mid"
+format = '[[ $symbol( $context) ](fg:eink_text_light bg:eink_mid)]($style)'
+
+[time]
+disabled = false
+time_format = "%R"
+style = "bg:eink_dark"
+format = '[[  $time ](fg:eink_text_light bg:eink_dark)]($style)'
+
+[character]
+disabled = false
+success_symbol = '[](bold eink_white)'
+error_symbol = '[](bold eink_mid)'
+vimcmd_symbol = '[](bold eink_white)'
