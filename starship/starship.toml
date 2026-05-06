@@ -93,7 +93,7 @@ format = '[[ $symbol( $version) ](fg:eink_text_light bg:eink_dark)]($style)'
 [python]
 symbol = ""
 style = "bg:eink_dark"
-format = '[[ $symbol( $version) ](fg:eink_text_light bg:eink_dark)]($style)'
+format = '[[ $symbol( $version) ($virtualenv) ](fg:eink_text_light bg:eink_dark)]($style)'
 
 [docker_context]
 symbol = ""
