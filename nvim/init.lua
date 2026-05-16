@@ -86,33 +86,8 @@ vim.keymap.set('n', '<C-l>', '<C-w><C-l>', { desc = 'Move focus to the right win
 vim.keymap.set('n', '<C-j>', '<C-w><C-j>', { desc = 'Move focus to the lower window' })
 vim.keymap.set('n', '<C-k>', '<C-w><C-k>', { desc = 'Move focus to the upper window' })
 
--- this function is custom and switches to the terminal loaded in buffer else opens a new
--- terminal in a split
-function Open_or_switch_terminal()
-    local terminal_buffer_found = false
-    -- Iterate through all buffers
-    for _, buffer in ipairs(vim.api.nvim_list_bufs()) do
-        local buffer_name = vim.api.nvim_buf_get_name(buffer)
-        -- Check if the buffer name starts with "term://"
-        if (string.sub(buffer_name, 1, 7) == "term://") then
-            -- Switch to the found terminal buffer
-            vim.api.nvim_set_current_buf(buffer)
-            terminal_buffer_found = true
-            -- Enter Terminal mode automatically
-            vim.cmd("startinsert")
-            break
-        end
-    end
-    -- If no terminal buffer was found, open a new one
-    if not terminal_buffer_found then
-        vim.cmd("terminal")
-        -- Enter Terminal mode automatically
-        vim.cmd("startinsert")
-    end
-end
-
-vim.keymap.set('n', '<leader>t', '<cmd>lua Open_or_switch_terminal()<CR>',
-    { desc = 'Switch to terminal or open new terminal if no terminal in buffer' })
+vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
+vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
 
 -- [ PLUGIN SPEC ]
 require("lazy").setup({
