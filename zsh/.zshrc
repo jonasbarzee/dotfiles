@@ -22,4 +22,13 @@ source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zs
 autoload -Uz compinit
 compinit
 
+# If we are inside a tmux session...
+if [[ -n "$TMUX" ]]; then
+    # ...and a VIRTUAL_ENV variable exists but the deactivate function does not
+    if [[ -n "$VIRTUAL_ENV" ]] && ! type deactivate >/dev/null 2>&1; then
+        # Unset the phantom environment variable so Starship hides it
+        unset VIRTUAL_ENV
+    fi
+fi
+
 cat ~/cat-banner.txt
