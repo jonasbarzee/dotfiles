@@ -11,5 +11,5 @@ PS1='[\u@\h \W]\$ '
 
 export LANG=en_US.UTF-8
 export LC_ALL=en_US.UTF-8
-export TERM=foot
 export PATH=$PATH:~/.local/bin/
+export PATH=$HOME/.local/share/supabase:$PATH

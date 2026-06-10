@@ -140,6 +140,7 @@ require("lazy").setup({
                     'ts_ls',
                     'texlab',
                     'tinymist',
+                    'sqls',
                 }
 
                 -- gets the format for the blink completetion engine so we can use it
@@ -201,7 +202,7 @@ require("lazy").setup({
                 end
 
                 configs.setup({
-                    ensure_installed = { "lua", "python", "markdown", "markdown_inline", "bash", "vim", "vimdoc", "c", "cpp", "json" },
+                    ensure_installed = { "lua", "python", "markdown", "markdown_inline", "bash", "vim", "vimdoc", "c", "cpp", "json", "sql" },
                     highlight = { enabled = true },
                 })
             end,
@@ -258,16 +259,9 @@ require("lazy").setup({
             end,
         }
     },
-
-
-    -- Configure any other settings here. See the documentation for more details.
-    -- colorscheme that will be used when installing plugins.
-    install = { colorscheme = { "nightfox" } },
     -- automatically check for plugin updates
     checker = { enabled = true },
 })
-
-
 
 -- [ KEYMAPS (for plugin commands)]
 vim.keymap.set('n', '<leader>p', ':Pick files<CR>')

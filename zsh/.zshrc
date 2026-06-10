@@ -13,6 +13,7 @@ export TERM=xterm-kitty
 export EDITOR="nvim"
 
 export PATH=$PATH:~/.local/bin/
+export PATH=$HOME/.local/share/supabase:$PATH
 
 eval "$(starship init zsh)"
 
