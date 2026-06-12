@@ -32,4 +32,12 @@ if [[ -n "$TMUX" ]]; then
     fi
 fi
 
+# If there is a .secrets file available
+if [ -f ~/dotfiles/.secrets ]; then
+    source ~/dotfiles/.secrets
+fi
+
 cat ~/cat-banner.txt
+
+eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv zsh)"
+eval "$(fnm env)"

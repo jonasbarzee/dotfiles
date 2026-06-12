@@ -180,7 +180,7 @@ require("lazy").setup({
                 -- Define your formatters per language
                 formatters_by_ft = {
                     typst = { "typstyle" },
-                    python = { "isort", "black" }, -- runs isort first then black
+                    python = { "ruff" },
                     -- You can easily add formatters for your other languages later!
                     -- c = { "clang-format" },
                     -- cpp = { "clang-format" },
@@ -232,8 +232,7 @@ require("lazy").setup({
                 require("mason-tool-installer").setup({
                     ensure_installed = {
                         "typstyle", -- typst formatting
-                        "black",    -- python formatting
-                        "isort",    -- import sorting in python
+                        "ruff",     -- python formatting
                         -- You can easily add other formatters or linters here in the future!
                         -- "prettier",
                         -- "cppcheck",
@@ -257,7 +256,36 @@ require("lazy").setup({
             config = function()
                 require("typst-preview").setup()
             end,
-        }
+        },
+        {
+            "olimorris/codecompanion.nvim",
+            dependencies = {
+                "nvim-lua/plenary.nvim",
+                "nvim-treesitter/nvim-treesitter",
+            },
+            opts = {
+                strategies = {
+                    chat = { adapter = "openai" },
+                    inline = { adapter = "openai" },
+                },
+                adapters = {
+                    http = {
+                        openai = function()
+                            return require("codecompanion.adapters").extend("openai", {
+                                schema = {
+                                    model = {
+                                        default = "gpt-4.1-mini",
+                                        --  I have access to gpt-4.1-mini gpt-5 gpt-5-mini gpt-5.3-codex
+                                    },
+                                },
+                            })
+                        end,
+                    },
+                },
+            }
+
+        },
+        -- AI agent plugin in nvim
     },
     -- automatically check for plugin updates
     checker = { enabled = true },
