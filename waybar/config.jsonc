@@ -9,13 +9,12 @@
     "modules-left": [
         "hyprland/workspaces",
         "hyprland/mode",
-        "custom/media"
+        "mpris"
     ],
     "modules-center": [
         "hyprland/window"
     ],
     "modules-right": [
-        "mpd",
         "idle_inhibitor",
         "pulseaudio",
         "bluetooth",
@@ -26,7 +25,7 @@
         "temperature",
         "backlight",
         "keyboard-state",
-        "sway/language",
+        "hyprland/language",
         "battery",
         "clock",
         "tray",
@@ -38,16 +37,16 @@
         "all-outputs": false,
         "warp-on-scroll": false,
         "show-special": true,
-        "format": "{name}: {icon}",
+        "format": "{name}",
         "format-icons": {
             //             "1": "",
             //             "2": "",
             //             "3": "",
             //             "4": "",
             //             "5": "",
-            "urgent": "",
-            "active": "",
-            "default": ""
+            // "urgent": "",
+            // "active": "",
+            // "default": ""
         }
     },
     "keyboard-state": {
@@ -59,31 +58,18 @@
             "unlocked": ""
         }
     },
-    "mpd": {
-        "format": "{stateIcon} {consumeIcon}{randomIcon}{repeatIcon}{singleIcon}{artist} - {album} - {title} ({elapsedTime:%M:%S}/{totalTime:%M:%S}) ⸨{songPosition}|{queueLength}⸩ {volume}% ",
-        "format-disconnected": "Disconnected ",
-        "format-stopped": "{consumeIcon}{randomIcon}{repeatIcon}{singleIcon}Stopped ",
-        "unknown-tag": "N/A",
-        "interval": 5,
-        "consume-icons": {
-            "on": " "
+    "mpris": {
+        "format": "{player_icon} {dynamic}",
+        "format-paused": "{status_icon} <i>{dynamic}</i>",
+        "player-icons": {
+            "default": "🎜",
+            "ncspot": ""
         },
-        "random-icons": {
-            "off": "<span color=\"#f53c3c\"></span> ",
-            "on": " "
+        "status-icons": {
+            "paused": ""
         },
-        "repeat-icons": {
-            "on": " "
-        },
-        "single-icons": {
-            "on": "1 "
-        },
-        "state-icons": {
-            "paused": "",
-            "playing": ""
-        },
-        "tooltip-format": "MPD (connected)",
-        "tooltip-format-disconnected": "MPD (disconnected)"
+        "max-length": 40,
+        "interval": 1
     },
     "idle_inhibitor": {
         "format": "{icon}",
@@ -224,18 +210,6 @@
             ]
         },
         "on-click": "pavucontrol"
-    },
-    "custom/media": {
-        "format": "{icon} {text}",
-        "return-type": "json",
-        "max-length": 40,
-        "format-icons": {
-            "spotify": "",
-            "default": "🎜"
-        },
-        "escape": true,
-        "exec": "$HOME/.config/waybar/mediaplayer.py 2> /dev/null" // Script in resources folder
-        // "exec": "$HOME/.config/waybar/mediaplayer.py --player spotify 2> /dev/null" // Filter player based on name
     },
     "custom/power": {
         "format": "⏻ ",
