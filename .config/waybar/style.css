@@ -209,3 +209,12 @@ label:focus {
   margin: 6px 3px;
   min-width: 16px;
 }
+#custom-vpn.connected {
+    color: #a6e3a1; /* Green text/icon */
+    padding: 0 5px;
+}
+
+#custom-vpn.disconnected {
+    color: #f38ba8; /* Muted or red icon when disconnected */
+    padding: 0 5px;
+}

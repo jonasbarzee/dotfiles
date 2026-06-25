@@ -29,6 +29,7 @@
         "battery",
         "clock",
         "tray",
+        "custom/vpn",
         "custom/power"
     ],
     // Modules configuration
@@ -215,6 +216,13 @@
         "format": "⏻ ",
         "tooltip": false,
         "on-click": "wlogout"
+    },
+    "custom/vpn": {
+        "format": "{}",
+        "return-type": "json",
+        "interval": 5,
+        "exec": "$HOME/.local/bin/vpn-status.sh",
+        "tooltip": true
     },
     "bluetooth": {
         // "controller": "controller1", // specify the alias of the controller if there are more than 1 on the system
