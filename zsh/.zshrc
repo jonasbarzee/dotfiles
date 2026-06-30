@@ -12,10 +12,13 @@ export LC_ALL=en_US.UTF-8
 export TERM=xterm-kitty
 export EDITOR="nvim"
 
-export PATH=$PATH:~/.local/bin/
-export PATH=$HOME/.local/share/supabase:$PATH
+export PATH="$PATH:~/.local/bin/"
+export PATH="$HOME/.local/share/supabase:$PATH"
+export PATH="$HOME/.cargo/bin:$PATH"
 
 eval "$(starship init zsh)"
+eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv zsh)"
+eval "$(fnm env)"
 
 source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
 source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
@@ -39,5 +42,3 @@ fi
 
 cat ~/cat-banner.txt
 
-eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv zsh)"
-eval "$(fnm env)"

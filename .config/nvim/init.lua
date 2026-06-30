@@ -57,6 +57,7 @@ vim.o.swapfile = false
 vim.o.winborder = 'rounded'
 vim.o.clipboard = 'unnamedplus'
 
+vim.cmd("colorscheme slate")
 
 -- [ KEYMAPS (for built in commands)]
 -- Lazy doesn't allow config resourcing because it would load Lazy.nivm again
@@ -85,6 +86,7 @@ vim.keymap.set('n', '<C-h>', '<C-w><C-h>', { desc = 'Move focus to the left wind
 vim.keymap.set('n', '<C-l>', '<C-w><C-l>', { desc = 'Move focus to the right window' })
 vim.keymap.set('n', '<C-j>', '<C-w><C-j>', { desc = 'Move focus to the lower window' })
 vim.keymap.set('n', '<C-k>', '<C-w><C-k>', { desc = 'Move focus to the upper window' })
+
 
 vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
 vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
@@ -258,34 +260,10 @@ require("lazy").setup({
             end,
         },
         {
-            "olimorris/codecompanion.nvim",
-            dependencies = {
-                "nvim-lua/plenary.nvim",
-                "nvim-treesitter/nvim-treesitter",
-            },
-            opts = {
-                strategies = {
-                    chat = { adapter = "openai" },
-                    inline = { adapter = "openai" },
-                },
-                adapters = {
-                    http = {
-                        openai = function()
-                            return require("codecompanion.adapters").extend("openai", {
-                                schema = {
-                                    model = {
-                                        default = "gpt-4.1-mini",
-                                        --  I have access to gpt-4.1-mini gpt-5 gpt-5-mini gpt-5.3-codex
-                                    },
-                                },
-                            })
-                        end,
-                    },
-                },
-            }
-
+            'mrcjkb/rustaceanvim',
+            version = '^5', -- Recommended
+            lazy = false,   -- This plugin is already lazy
         },
-        -- AI agent plugin in nvim
     },
     -- automatically check for plugin updates
     checker = { enabled = true },
