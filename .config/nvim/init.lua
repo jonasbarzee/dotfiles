@@ -26,6 +26,11 @@ vim.opt.rtp:prepend(lazypath)
 vim.g.mapleader = " "
 vim.g.maplocalleader = ","
 
+-- Disable built-in netrw
+vim.g.loaded_netrw = 1
+vim.g.loaded_netrwPlugin = 1
+vim.opt.termguicolors = true -- Ensures colors and Nerd Font icons render correctly
+
 vim.o.number = true
 vim.o.relativenumber = true
 vim.o.signcolumn = 'yes'
@@ -71,8 +76,6 @@ vim.keymap.set('n', '<leader>i', ':e $MYVIMRC<CR>')
 vim.keymap.set('n', '<leader>d', ':lua vim.diagnostic.open_float(nil, {focus=false})<CR>')
 -- apply fix if available
 vim.keymap.set('n', '<leader>a', ':lua vim.lsp.buf.code_action()<CR>')
--- go to file explorer
-vim.keymap.set('n', '<leader>e', ':e.<CR>')
 
 -- keymap to save vim session as default Session.vim and write quit all
 vim.keymap.set('n', '<leader>sv', ':mksession! Session.vim | wqa! <CR>',
@@ -259,10 +262,34 @@ require("lazy").setup({
                 require("typst-preview").setup()
             end,
         },
+
         {
             'mrcjkb/rustaceanvim',
             version = '^5', -- Recommended
             lazy = false,   -- This plugin is already lazy
+        },
+
+        -- File Explorer
+        {
+            "nvim-neo-tree/neo-tree.nvim",
+            branch = "v3.x",
+            dependencies = {
+                "nvim-lua/plenary.nvim",
+                "nvim-tree/nvim-web-devicons", -- This brings in your cute Nerd Font icons!
+                "MunifTanjim/nui.nvim",
+            },
+            opts = {
+                filesystem = {
+                    follow_current_file = {
+                        enabled = true, -- Automatically highlights the file you are currently editing
+                    },
+                    filtered_items = {
+                        visible = true, -- Show hidden/dot files by default
+                        hide_dotfiles = false,
+                        hide_gitignored = false,
+                    },
+                },
+            },
         },
     },
     -- automatically check for plugin updates
@@ -272,3 +299,8 @@ require("lazy").setup({
 -- [ KEYMAPS (for plugin commands)]
 vim.keymap.set('n', '<leader>p', ':Pick files<CR>')
 vim.keymap.set('n', '<leader>h', ':Pick help<CR>')
+
+-- go to file explorer
+vim.keymap.set('n', '<leader>e', ':Neotree toggle<CR>', { desc = 'Toggle Neo-tree file explorer' })
+
+
