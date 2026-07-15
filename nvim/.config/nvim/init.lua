@@ -62,8 +62,6 @@ vim.o.swapfile = false
 vim.o.winborder = 'rounded'
 vim.o.clipboard = 'unnamedplus'
 
-vim.cmd("colorscheme slate")
-
 -- [ KEYMAPS (for built in commands)]
 -- Lazy doesn't allow config resourcing because it would load Lazy.nivm again
 -- vim.keymap.set('n', '<leader>o', ':update<CR> :source<CR>')
@@ -282,10 +280,27 @@ require("lazy").setup({
                 },
             },
         },
+        {
+            "folke/tokyonight.nvim",
+            lazy = false,
+            priority = 1000,
+            opts = {
+                -- Options: "night", "storm", "day", "moon"
+                style = "night",
+                transparent = false, -- Set to true to remove background color
+                terminal_colors = true,
+                styles = {
+                    comments = { italic = true },
+                    keywords = { italic = true },
+                },
+            },
+        },
     },
     -- automatically check for plugin updates
     checker = { enabled = true },
 })
+
+vim.cmd.colorscheme("tokyonight")
 
 -- [ KEYMAPS (for plugin commands)]
 vim.keymap.set('n', '<leader>p', ':Pick files<CR>')
