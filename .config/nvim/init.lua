@@ -101,7 +101,8 @@ require("lazy").setup({
         -- Completion Engine
         {
             'saghen/blink.cmp',
-            dependencies = { "saghen/blink.lib" },
+            version = '*',
+            build = 'cargo build --release',
             opts = {
                 keymap = { preset = 'default' },
                 fuzzy = { implementation = 'lua', },
@@ -110,16 +111,6 @@ require("lazy").setup({
                     default = { 'lsp', 'path', 'snippets', 'buffer' },
                 },
             },
-        },
-
-        {
-            "lervag/vimtex",
-            lazy = false,
-            init = function()
-                -- Vimtex config here
-                vim.g.vimtex_view_method = 'zathura'
-                vim.g.vimtex_compiler_method = 'latexmk'
-            end
         },
         -- LSP
         -- !COMPLEX! Uses three different plugins working together here
@@ -143,7 +134,6 @@ require("lazy").setup({
                     'jsonls',
                     'herb_ls',
                     'ts_ls',
-                    'texlab',
                     'tinymist',
                     'sqls',
                 }
@@ -151,6 +141,7 @@ require("lazy").setup({
                 -- gets the format for the blink completetion engine so we can use it
                 -- to tell mason-lspconfig what format blink is expecting
                 local capabilities = require('blink.cmp').get_lsp_capabilities()
+                capabilities.offsetEncoding = { "utf-16" } -- Forces tools to agree on coordinate math
 
                 -- this tells Mason to download the servers and then tells the lspconfig
                 -- to hook them into Neovim
@@ -207,7 +198,7 @@ require("lazy").setup({
                 end
 
                 configs.setup({
-                    ensure_installed = { "lua", "python", "markdown", "markdown_inline", "bash", "vim", "vimdoc", "c", "cpp", "json", "sql" },
+                    ensure_installed = { "lua", "python", "markdown", "markdown_inline", "bash", "vim", "vimdoc", "c", "cpp", "json", "sql", "rust", "html", "yaml", "typst", },
                     highlight = { enabled = true },
                 })
             end,
@@ -299,8 +290,7 @@ require("lazy").setup({
 -- [ KEYMAPS (for plugin commands)]
 vim.keymap.set('n', '<leader>p', ':Pick files<CR>')
 vim.keymap.set('n', '<leader>h', ':Pick help<CR>')
+vim.keymap.set('n', '<leader>g', ':Pick grep_live<CR>', { desc = 'Live grep codebase' })
 
 -- go to file explorer
 vim.keymap.set('n', '<leader>e', ':Neotree toggle<CR>', { desc = 'Toggle Neo-tree file explorer' })
-
-
