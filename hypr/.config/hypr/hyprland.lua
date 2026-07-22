@@ -1,0 +1,1 @@
+-- Hyprland Config in Lua
