@@ -136,8 +136,8 @@ hl.bind(mainMod .. " + comma", hl.dsp.focus({ workspace = "m-1" }))
 hl.bind(mainMod .. " + period", hl.dsp.focus({ workspace = "m+1" }))
 
 -- Move active window to a nearby workspace with comma and period
-hl.bind(mainMod .. "SHIFT + comma", hl.dsp.window.move({ workspace = "-1" }))
-hl.bind(mainMod .. "SHIFT + period", hl.dsp.window.move({ workspace = "+1" }))
+hl.bind(mainMod .. " + SHIFT + comma", hl.dsp.window.move({ workspace = "-1" }))
+hl.bind(mainMod .. " + SHIFT + period", hl.dsp.window.move({ workspace = "+1" }))
 
 -- Cycle through all open workspaces using alt tab and alt shift tab
 hl.bind(mainMod .. " + Tab", hl.dsp.focus({ workspace = "e+1" }))
@@ -156,8 +156,8 @@ hl.bind(mainMod .. " + minus", hl.dsp.workspace.toggle_special("magic"))
 hl.bind(mainMod .. " + SHIFT + minus", hl.dsp.window.move({ workspace = "special:magic" }))
 
 -- Move/resize windows with mainMod + LMB/RMB and dragging
-hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag({ mouse = true }))
-hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize({ mouse = true }))
+hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
+hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 -- Laptop multimedia keys for volume and LCD brightness
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"),
