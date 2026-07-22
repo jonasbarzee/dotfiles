@@ -37,10 +37,6 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("hyprsunset")         -- night light
     hl.exec_cmd("hyrpidle")           -- idle lock daemon
     hl.exec_cmd("swaync")             -- notification daemon
-
-    -- remote file system mounting
-    hl.exec_cmd("rclone mount personal-google-drive: ~/Personal-Google-Drive/ --vfs-cache-mode writes --daemon")
-    hl.exec_cmd("rclone mount personal-google-photos: ~/Personal-Google-Photos/ --vfs-cache-mode writes --daemon")
 end)
 
 -- LOOK AND FEEL
