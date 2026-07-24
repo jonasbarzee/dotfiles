@@ -38,6 +38,7 @@
         "all-outputs": false,
         "warp-on-scroll": false,
         "show-special": true,
+        "on-click": "activate",
         "format": "{name}",
         "format-icons": {
             //             "1": "",
