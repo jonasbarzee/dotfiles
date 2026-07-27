@@ -9,6 +9,8 @@ Scope {
         model: Quickshell.screens
 
         PanelWindow {
+            id: barWindow
+
             required property var modelData
             screen: modelData
 
@@ -28,7 +30,7 @@ Scope {
                 spacing: 5
 
                 ClockWidget {}
-                SystemTrayWidget {}
+                SystemTrayWidget { parentWindow: barWindow}
                 PowerWidget {}
             }
         }

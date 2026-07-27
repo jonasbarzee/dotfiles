@@ -4,3 +4,4 @@ internal StatusBar StatusBar.qml
 internal PowerWidget PowerWidget.qml
 internal SystemTrayWidget SystemTrayWidget.qml
 internal ClockWidget ClockWidget.qml
+internal DebugBox DebugBox.qml

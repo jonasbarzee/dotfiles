@@ -2,16 +2,16 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import Quickshell.Services.SystemTray
-import QtQuick.Controls
 
 ListView {
     id: systemTrayList
+
+    required property var parentWindow
 
     width: contentWidth
     height: parent.height
     orientation: ListView.Horizontal
     spacing: 8
-
     model: SystemTray.items
 
     delegate: MouseArea {
@@ -22,9 +22,7 @@ ListView {
 
         hoverEnabled: true
         acceptedButtons: Qt.LeftButton | Qt.RightButton
-
-        ToolTip.visible: containsMouse
-        ToolTip.text: modelData.title
+        cursorShape: Qt.PointingHandCursor
 
         Image {
             anchors.fill: parent
@@ -38,7 +36,7 @@ ListView {
             if (mouse.button === Qt.LeftButton) {
                 modelData.activate();
             } else if (mouse.button === Qt.RightButton) {
-                modelData.display(parent, mouse.x, mouse.y);
+                modelData.display(systemTrayList.parentWindow, mouse.x, mouse.y);
             }
         }
 
