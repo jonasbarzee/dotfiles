@@ -8,11 +8,11 @@ Rectangle {
 
     implicitWidth: 25
     implicitHeight: 25
-    radius: 4
+    radius: 5
 
     Text {
         anchors.centerIn: parent
-        text: "POWER"
+        text: "⏻"
     }
     
     MouseArea {

@@ -1,10 +1,10 @@
-// Bar.qml
+// StatusBar.qml
 
 import Quickshell
 import QtQuick
 
 Scope {
-    
+
     Variants {
         model: Quickshell.screens
 
@@ -20,13 +20,16 @@ Scope {
 
             implicitHeight: 30
 
-            ClockWidget {
-                anchors.centerIn: parent
-            }
-            PowerWidget {
+            Row {
                 anchors.right: parent.right
                 anchors.verticalCenter: parent.verticalCenter
-                anchors.rightMargin: 15
+                anchors.rightMargin: 10
+
+                spacing: 5
+
+                ClockWidget {}
+                SystemTrayWidget {}
+                PowerWidget {}
             }
         }
     }
