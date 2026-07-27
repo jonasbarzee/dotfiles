@@ -29,7 +29,7 @@ ListView {
         Image {
             anchors.fill: parent
             anchors.margins: 4
-            source: modelData.icon
+            source: parent.modelData.icon
             fillMode: Image.PreserveAspectFit
             smooth: true
         }
@@ -38,7 +38,7 @@ ListView {
             if (mouse.button === Qt.LeftButton) {
                 modelData.activate();
             } else if (mouse.button === Qt.RightButton) {
-                modelData.display(myBarWindow, mouse.x, mouse.y);
+                modelData.display(parent, mouse.x, mouse.y);
             }
         }
 

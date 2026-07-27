@@ -1,0 +1,6 @@
+singleton Time 1.0 Time.qml
+
+internal StatusBar StatusBar.qml
+internal PowerWidget PowerWidget.qml
+internal SystemTrayWidget SystemTrayWidget.qml
+internal ClockWidget ClockWidget.qml
