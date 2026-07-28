@@ -5,14 +5,12 @@ import Quickshell.Services.UPower
 
 Text {
     id: batteryWidget
-    property int percentage: 0
-    property bool charging: false
 
     anchors.verticalCenter: parent.verticalCenter
     text: {
         if (!UPower.displayDevice.ready) {
-            return  "Loading..."
+            return  "UPower is not ready."
         }
-        return Math.round((UPower.displayDevice.percentage * 100)) + "%"
+        return (UPower.displayDevice.percentage * 100).toFixed(0) + "%"
     }
 }

@@ -29,9 +29,12 @@ Scope {
 
                 spacing: 5
 
+                BrightnessWidget {}
                 BatteryWidget {}
                 ClockWidget {}
-                SystemTrayWidget { parentWindow: barWindow}
+                SystemTrayWidget {
+                    parentWindow: barWindow
+                }
                 PowerWidget {}
             }
         }
