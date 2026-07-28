@@ -14,16 +14,16 @@ Text {
         id: ramUsageProcess
         running: true
 
-        command: ["sh", "-c", "while true; do cat /proc/meminfo | grep -E 'MemTotal|MemAvailable'; sleep 2; done"]
+        command: ["sh", "-c", "while true; do awk '/MemTotal/ {print \"T:\"$2} /MemAvailable/ {print \"A:\"$2}' /proc/meminfo; sleep 2; done"]
 
         stdout: SplitParser {
             onRead: data => {
                 let split = data.split(":");
 
-                if (split[0] == "MemTotal") {
+                if (split[0] == "T") {
                     ramUsageWidget.memoryTotal = parseInt(split[1]);
                 }
-                if (split[0] == "MemAvailable") {
+                if (split[0] == "A") {
                     ramUsageWidget.memoryAvailable = parseInt(split[1]);
                 }
             }
@@ -31,5 +31,5 @@ Text {
     }
     // converting kB -> Gb
     // example 16250000 kB -> 16.3 Gb
-    text: "Total: " + (Math.round((memoryTotal / 100000)) / 10) + " Available: " + (Math.round((memoryAvailable / 100000)) / 10) + " InUse: " + (Math.round((memoryTotal - memoryAvailable) / 100000) / 10)
+    text: "Total: " + (Math.round((memoryTotal / 100000)) / 10) + " Available: " + (Math.round((memoryAvailable / 100000)) / 10) + " Used: " + (Math.round((memoryTotal - memoryAvailable) / 100000) / 10)
 }
