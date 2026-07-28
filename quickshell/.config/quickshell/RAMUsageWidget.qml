@@ -14,12 +14,12 @@ Text {
         id: ramUsageProcess
         running: true
 
-        command: ["sh", "-c", "while true; do cat /proc/meminfo | grep -E 'MemTotal|MemAvailable'; inotifywait -qq -e modify /proc/meminfo; done"]
+        command: ["sh", "-c", "while true; do cat /proc/meminfo | grep -E 'MemTotal|MemAvailable'; sleep 2; done"]
 
         stdout: SplitParser {
             onRead: data => {
                 let split = data.split(":");
-                console.log(split)
+
                 if (split[0] == "MemTotal") {
                     ramUsageWidget.memoryTotal = parseInt(split[1]);
                 }
