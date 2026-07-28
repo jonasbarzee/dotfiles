@@ -11,6 +11,6 @@ Text {
         if (!UPower.displayDevice.ready) {
             return  "UPower is not ready."
         }
-        return (UPower.displayDevice.percentage * 100).toFixed(0) + "%"
+        return "BAT: " + (UPower.displayDevice.percentage * 100).toFixed(0) + "%"
     }
 }

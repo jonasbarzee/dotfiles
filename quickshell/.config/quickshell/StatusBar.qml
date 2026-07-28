@@ -29,6 +29,7 @@ Scope {
 
                 spacing: 5
 
+                CPUTempWidget {}
                 BrightnessWidget {}
                 BatteryWidget {}
                 ClockWidget {}

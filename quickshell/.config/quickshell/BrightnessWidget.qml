@@ -22,5 +22,5 @@ Text {
             }
         }
     }
-    text: currentBrightness + "%"
+    text: "BRIGHT: " + currentBrightness + "%"
 }

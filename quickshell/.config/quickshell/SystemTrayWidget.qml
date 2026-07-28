@@ -36,7 +36,8 @@ ListView {
             if (mouse.button === Qt.LeftButton) {
                 modelData.activate();
             } else if (mouse.button === Qt.RightButton) {
-                modelData.display(systemTrayList.parentWindow, mouse.x, mouse.y);
+                // Using width - mouse.x and height - mouse.y so that the popup menu spawns in the correct place
+                modelData.display(systemTrayList.parentWindow, systemTrayList.parentWindow.width - mouse.x, systemTrayList.parentWindow.height - mouse.y);
             }
         }
 
