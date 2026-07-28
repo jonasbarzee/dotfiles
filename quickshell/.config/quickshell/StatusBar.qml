@@ -29,6 +29,7 @@ Scope {
 
                 spacing: 5
 
+                RAMUsageWidget {}
                 CPUTempWidget {}
                 BrightnessWidget {}
                 BatteryWidget {}

@@ -8,3 +8,4 @@ internal DebugBox DebugBox.qml
 internal BatteryWidget BatteryWidget.qml
 internal BrightnessWidget BrightnessWidget.qml
 internal CPUTempWidget CPUTempWidget.qml
+internal RAMUsageWidget RAMUsageWidget.qml
