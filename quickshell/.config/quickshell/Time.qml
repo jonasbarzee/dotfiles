@@ -7,7 +7,7 @@ import Quickshell
 import QtQuick
 
 Singleton {
-    id: root
+    id: time
 
     readonly property string time: {
         Qt.formatDateTime(clock.date, "ddd MMM d hh:mm AP t yyyy")
