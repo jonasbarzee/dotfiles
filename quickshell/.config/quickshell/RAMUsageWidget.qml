@@ -31,5 +31,5 @@ Text {
     }
     // converting kB -> Gb
     // example 16250000 kB -> 16.3 Gb
-    text: "Total: " + (Math.round((memoryTotal / 100000)) / 10) + " Available: " + (Math.round((memoryAvailable / 100000)) / 10) + " Used: " + (Math.round((memoryTotal - memoryAvailable) / 100000) / 10)
+    text: "RAM [Total: " + (Math.round((memoryTotal / 100000)) / 10) + " Available: " + (Math.round((memoryAvailable / 100000)) / 10) + " Used: " + (Math.round((memoryTotal - memoryAvailable) / 100000) / 10) + "]"
 }
