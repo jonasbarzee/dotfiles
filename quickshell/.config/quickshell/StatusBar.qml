@@ -33,6 +33,7 @@ Scope {
                 RAMUsageWidget {}
                 CPUTempWidget {}
                 BrightnessWidget {}
+                PowerProfileWidget {}
                 BatteryWidget {}
                 ClockWidget {}
                 SystemTrayWidget {
