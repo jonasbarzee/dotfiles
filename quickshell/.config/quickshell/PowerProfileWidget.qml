@@ -10,7 +10,7 @@ Text {
     anchors.verticalCenter: parent.verticalCenter
     
     text: { 
-        let strn = "POWER PROFILE: "
+        let strn = "PWR PROFILE: "
         let profile = PowerProfiles.profile.toString()
         if (profile == '0') {
             return strn + "Power Saver"

@@ -29,6 +29,7 @@ Scope {
 
                 spacing: 5
 
+                NetworkConnectionWidget {}
                 CPUUsageWidget {}
                 RAMUsageWidget {}
                 CPUTempWidget {}
