@@ -9,12 +9,10 @@ Text {
     anchors.verticalCenter: parent.verticalCenter
 
     property BluetoothAdapter defaultBluetoothAdapter: {
-        console.log(Bluetooth.defaultAdapter)
         return Bluetooth.defaultAdapter
     }
 
     property bool bluetoothAdapterEnabled: {
-        console.log(defaultBluetoothAdapter.enabled)
         if (defaultBluetoothAdapter.enabled) {
             return true
         } else {
@@ -23,7 +21,6 @@ Text {
     }
 
     property string bluetoothAdapterState: {
-        console.log(defaultBluetoothAdapter.state)
         switch (defaultBluetoothAdapter.state) {
             case 1: "Enabled";
             case 2: "Disabling";

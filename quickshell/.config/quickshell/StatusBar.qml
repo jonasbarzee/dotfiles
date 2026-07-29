@@ -29,6 +29,7 @@ Scope {
 
                 spacing: 5
 
+                AudioWidget {}
                 BluetoothWidget {}
                 NetworkConnectionWidget {}
                 CPUUsageWidget {}
