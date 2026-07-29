@@ -34,6 +34,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("waybar")             -- status bar
     hl.exec_cmd("waypaper --restore") -- wallpaper
     hl.exec_cmd("nm-applet")          -- network manager
+    hl.exec_cmd("blueman-applet")     -- bluetooth manager
     hl.exec_cmd("hyprsunset")         -- night light
     hl.exec_cmd("hyrpidle")           -- idle lock daemon
     hl.exec_cmd("swaync")             -- notification daemon

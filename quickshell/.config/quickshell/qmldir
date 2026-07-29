@@ -12,3 +12,4 @@ internal RAMUsageWidget RAMUsageWidget.qml
 internal CPUUsageWidget CPUUsageWidget.qml
 internal PowerProfileWidget PowerProfileWidget.qml
 internal NetworkConnectionWidget NetworkConnectionWidget.qml
+internal BluetoothWidget BluetoothWidget.qml
