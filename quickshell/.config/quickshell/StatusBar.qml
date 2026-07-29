@@ -9,7 +9,7 @@ Scope {
         model: Quickshell.screens
 
         PanelWindow {
-            id: barWindow
+            id: statusBarWindow
 
             required property var modelData
             screen: modelData
@@ -30,19 +30,19 @@ Scope {
                 spacing: 5
 
                 AudioWidget {}
-                BluetoothWidget {}
-                NetworkConnectionWidget {}
-                CPUUsageWidget {}
-                RAMUsageWidget {}
-                CPUTempWidget {}
-                BrightnessWidget {}
-                PowerProfileWidget {}
-                BatteryWidget {}
-                ClockWidget {}
-                SystemTrayWidget {
-                    parentWindow: barWindow
-                }
-                PowerWidget {}
+                // BluetoothWidget {}
+                // NetworkConnectionWidget {}
+                // CPUUsageWidget {}
+                // RAMUsageWidget {}
+                // CPUTempWidget {}
+                // BrightnessWidget {}
+                // PowerProfileWidget {}
+                // BatteryWidget {}
+                // ClockWidget {}
+                // SystemTrayWidget {
+                //     parentWindow: statusBarWindow
+                // }
+                // PowerWidget {}
             }
         }
     }
