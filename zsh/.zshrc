@@ -17,7 +17,6 @@ export PATH="$HOME/.local/share/supabase:$PATH"
 export PATH="$HOME/.cargo/bin:$PATH"
 
 eval "$(starship init zsh)"
-eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv zsh)"
 eval "$(fnm env)"
 
 source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh

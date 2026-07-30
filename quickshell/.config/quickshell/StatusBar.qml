@@ -30,19 +30,19 @@ Scope {
                 spacing: 5
 
                 AudioWidget {}
-                // BluetoothWidget {}
-                // NetworkConnectionWidget {}
-                // CPUUsageWidget {}
-                // RAMUsageWidget {}
-                // CPUTempWidget {}
-                // BrightnessWidget {}
-                // PowerProfileWidget {}
-                // BatteryWidget {}
-                // ClockWidget {}
-                // SystemTrayWidget {
-                //     parentWindow: statusBarWindow
-                // }
-                // PowerWidget {}
+                BluetoothWidget {}
+                NetworkConnectionWidget {}
+                CPUUsageWidget {}
+                RAMUsageWidget {}
+                CPUTempWidget {}
+                BrightnessWidget {}
+                PowerProfileWidget {}
+                BatteryWidget {}
+                ClockWidget {}
+                SystemTrayWidget {
+                    parentWindow: statusBarWindow
+                }
+                PowerWidget {}
             }
         }
     }
