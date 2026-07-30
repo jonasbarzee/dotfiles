@@ -36,7 +36,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("nm-applet")          -- network manager
     hl.exec_cmd("blueman-applet")     -- bluetooth manager
     hl.exec_cmd("hyprsunset")         -- night light
-    hl.exec_cmd("hyrpidle")           -- idle lock daemon
+    hl.exec_cmd("hypridle")           -- idle lock daemon
     hl.exec_cmd("swaync")             -- notification daemon
 end)
 
@@ -95,6 +95,9 @@ hl.gesture({
 -- KEYBINDS
 local mainMod = "ALT"
 local secondaryMod = "SUPER"
+
+-- Reload Hyprland config
+hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("hyprctl reload"))
 
 -- Screenshots for region, window, and entire monitor
 -- (requires slurp, grip, wl-clipboard, and hyprshot)
