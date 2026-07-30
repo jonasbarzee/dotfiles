@@ -29,6 +29,9 @@ Scope {
 
                 spacing: 5
 
+                IdleInhibitorWidget {
+                    window: statusBarWindow
+                }
                 AudioWidget {}
                 BluetoothWidget {}
                 NetworkConnectionWidget {}

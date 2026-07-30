@@ -28,6 +28,7 @@ Text {
                 default: return "Disabled";
             }
         }
+        return "No bluetooth adapter found..."
     }
 
     text: {

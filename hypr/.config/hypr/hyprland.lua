@@ -97,7 +97,7 @@ local mainMod = "ALT"
 local secondaryMod = "SUPER"
 
 -- Reload Hyprland config
-hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("hyprctl reload"))
+hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("hyprctl reload && notify-send \"Hyprland Config Reloaded\""))
 
 -- Screenshots for region, window, and entire monitor
 -- (requires slurp, grip, wl-clipboard, and hyprshot)

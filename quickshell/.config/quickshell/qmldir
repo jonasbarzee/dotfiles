@@ -14,3 +14,4 @@ internal PowerProfileWidget PowerProfileWidget.qml
 internal NetworkConnectionWidget NetworkConnectionWidget.qml
 internal BluetoothWidget BluetoothWidget.qml
 internal AudioWidget AudioWidget.qml
+internal IdleInhibitorWidget IdleInhibitorWidget.qml
