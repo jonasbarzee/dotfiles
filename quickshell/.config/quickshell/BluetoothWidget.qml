@@ -8,12 +8,10 @@ Text {
 
     anchors.verticalCenter: parent.verticalCenter
 
-    property BluetoothAdapter defaultBluetoothAdapter: {
-        return Bluetooth.defaultAdapter
-    }
+    property BluetoothAdapter defaultBluetoothAdapter: Bluetooth.defaultAdapter 
 
     property bool bluetoothAdapterEnabled: {
-        if (defaultBluetoothAdapter.enabled) {
+        if (defaultBluetoothAdapter && defaultBluetoothAdapter.enabled) {
             return true
         } else {
             return false
@@ -21,18 +19,27 @@ Text {
     }
 
     property string bluetoothAdapterState: {
-        switch (defaultBluetoothAdapter.state) {
-            case 1: "Enabled";
-            case 2: "Disabling";
-            case 3: "Blocked";
-            case 4: "Enabling";
-            default: "Disabled";
+        if (defaultBluetoothAdapter) {
+            switch (defaultBluetoothAdapter.state) {
+                case 1: return "Enabled";
+                case 2: return "Enabling";
+                case 3: return "Blocked";
+                case 4: return "Disabling";
+                default: return "Disabled";
+            }
         }
     }
 
     text: {
-        let text = "BLUETOOTH [Enabled: " 
-        bluetoothAdapterEnabled ? text += "Yes"  : text += "No"
-        text += " State: " + bluetoothAdapterState + "]"
+        if (!bluetoothWidget.defaultBluetoothAdapter) {
+            return "No Bluetooth Adapter found...";
+        }
+
+        let bluetoothStr = "BLUTTH [";
+        let enabledStr = "Adapter: " + (bluetoothWidget.bluetoothAdapterEnabled ? "Enabled" : "Disabled");
+        // let stateStr = "State: " + bluetoothWidget.bluetoothAdapterState;
+        bluetoothStr += enabledStr + "]";
+
+        return bluetoothStr
     }
 }
