@@ -45,22 +45,21 @@ Text {
         if (!pipewireServerReady)
             return "Connecting to audio server...";
 
-        let outputVolume = audioWidget.outputAudio ? (audioWidget.outputAudio.muted ? "󰝟 " : "󰖀 " + Math.round(audioWidget.outputAudio.volume * 100) + "%") : "0%";
-        let outputDescription = output ? audioWidget.output.description : "No Output";
+        let outputVolume = outputAudio ? (outputAudio.muted ? "󰝟 " : "󰖀 " + Math.round(outputAudio.volume * 100) + "%") : "0%";
+        let outputDescription = output ? output.description : "No Output";
         let outputStr = outputVolume;
 
-        let inputVolume = audioWidget.inputAudio ? (audioWidget.inputAudio.muted ? "󰍭 " : "󰍬 " + Math.round(audioWidget.inputAudio.volume * 100) + "%") : "0%";
-        let inputDescription = input ? audioWidget.input.description : "No input";
+        let inputVolume = inputAudio ? (inputAudio.muted ? "󰍭 " : "󰍬 " + Math.round(inputAudio.volume * 100) + "%") : "0%";
+        let inputDescription = input ? input.description : "No input";
         let inputStr = inputVolume;
 
         let player = currentMprisPlayer ? currentMprisPlayer.identity : "";
 
-        let track = "󰝚 " + audioWidget.currentTrack;
-        let artist = " " + audioWidget.currentArtist;
-        let album = "󰀥 " + audioWidget.currentAlbum;
-        let audioDesc = [track, artist, album].join(" ");
+        let track = currentTrack ? "󰝚 " + currentTrack : "";
+        let artist = currentArtist ? " " + currentArtist : "";
+        let album = currentAlbum ? "󰀥 " + currentAlbum : "";
 
-        let audioStr = [outputStr, inputStr, player, audioDesc].filter(s => s !== "") .join(" ");
+        let audioStr = [outputStr, inputStr, player, track, artist, album].filter(s => s !== "") .join(" ");
 
         return audioStr
     }
