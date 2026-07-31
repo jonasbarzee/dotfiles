@@ -32,6 +32,7 @@ Scope {
                 IdleInhibitorWidget {
                     window: statusBarWindow
                 }
+                MprisWidget {}
                 AudioWidget {}
                 BluetoothWidget {}
                 NetworkConnectionWidget {}

@@ -2,7 +2,6 @@
 
 import QtQuick
 import Quickshell.Services.Pipewire
-import Quickshell.Services.Mpris
 
 Text {
     id: audioWidget
@@ -27,20 +26,6 @@ Text {
     property PwNodeAudio outputAudio: output ? output.audio : null
     property PwNodeAudio inputAudio: input ? input.audio : null
 
-    property var mprisPlayers: Mpris.players.values
-    property MprisPlayer currentMprisPlayer: {
-        for (let i = 0; i < mprisPlayers.length; i++) {
-            if (mprisPlayers[i].isPlaying) {
-                return mprisPlayers[i];
-            }
-        }
-        return null;
-    }
-
-    property string currentTrack: currentMprisPlayer ? currentMprisPlayer.trackTitle : ""
-    property string currentArtist: currentMprisPlayer ? currentMprisPlayer.trackArtist : ""
-    property string currentAlbum: currentMprisPlayer ? currentMprisPlayer.trackAlbum : ""
-
     text: {
         if (!pipewireServerReady)
             return "Connecting to audio server...";
@@ -52,14 +37,7 @@ Text {
         let inputVolume = inputAudio ? (inputAudio.muted ? "󰍭 " : "󰍬 " + Math.round(inputAudio.volume * 100) + "%") : "0%";
         let inputDescription = input ? input.description : "No input";
         let inputStr = inputVolume;
-
-        let player = currentMprisPlayer ? currentMprisPlayer.identity : "";
-
-        let track = currentTrack ? "󰝚 " + currentTrack : "";
-        let artist = currentArtist ? " " + currentArtist : "";
-        let album = currentAlbum ? "󰀥 " + currentAlbum : "";
-
-        let audioStr = [outputStr, inputStr, player, track, artist, album].filter(s => s !== "") .join(" ");
+        let audioStr = [outputStr, inputStr].filter(s => s !== "") .join(" ");
 
         return audioStr
     }
