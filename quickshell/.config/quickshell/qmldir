@@ -1,4 +1,5 @@
 singleton Time 1.0 Time.qml
+singleton Theme 1.0 Theme.qml
 
 internal StatusBar StatusBar.qml
 internal PowerWidget PowerWidget.qml
@@ -7,11 +8,10 @@ internal ClockWidget ClockWidget.qml
 internal DebugBox DebugBox.qml
 internal BatteryWidget BatteryWidget.qml
 internal BrightnessWidget BrightnessWidget.qml
-internal CPUTempWidget CPUTempWidget.qml
 internal RAMUsageWidget RAMUsageWidget.qml
-internal CPUUsageWidget CPUUsageWidget.qml
 internal PowerProfileWidget PowerProfileWidget.qml
 internal NetworkConnectionWidget NetworkConnectionWidget.qml
 internal BluetoothWidget BluetoothWidget.qml
 internal AudioWidget AudioWidget.qml
 internal IdleInhibitorWidget IdleInhibitorWidget.qml
+internal CPUStatsWidget CPUStatsWidget.qml

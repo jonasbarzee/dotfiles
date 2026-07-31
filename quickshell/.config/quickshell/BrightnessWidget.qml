@@ -3,9 +3,10 @@ import Quickshell.Io
 
 Text {
     id: brightnessWidget
-    property int currentBrightness: 0
-
+    font: Theme.defaultFont
     anchors.verticalCenter: parent.verticalCenter
+
+    property int currentBrightness: 0
 
     Process {
         id: brightnessProcess
@@ -22,5 +23,5 @@ Text {
             }
         }
     }
-    text: "BRIGHT: " + currentBrightness + "%"
+    text: " " + currentBrightness + "%"
 }

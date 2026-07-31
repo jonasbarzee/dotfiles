@@ -27,7 +27,7 @@ Scope {
                 anchors.verticalCenter: parent.verticalCenter
                 anchors.rightMargin: 10
 
-                spacing: 5
+                spacing: 15
 
                 IdleInhibitorWidget {
                     window: statusBarWindow
@@ -35,9 +35,8 @@ Scope {
                 AudioWidget {}
                 BluetoothWidget {}
                 NetworkConnectionWidget {}
-                CPUUsageWidget {}
+                CPUStatsWidget {}
                 RAMUsageWidget {}
-                CPUTempWidget {}
                 BrightnessWidget {}
                 PowerProfileWidget {}
                 BatteryWidget {}

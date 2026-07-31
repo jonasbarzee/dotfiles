@@ -8,7 +8,7 @@ Rectangle {
 
     required property var window
 
-    implicitWidth: 110
+    implicitWidth: 25
     implicitHeight: 25
     radius: 5
 
@@ -21,7 +21,9 @@ Rectangle {
     Text {
         anchors.centerIn: parent
 
-        text: idleInhibitor.enabled ? "IdleInhib Enabled" : "IdleInhib Disabled";  
+        font: Theme.defaultFont
+
+        text: idleInhibitor.enabled ? "󰛐 " : "󰛑 "
     }
 
     MouseArea {
@@ -31,4 +33,3 @@ Rectangle {
         onClicked: idleInhibitor.enabled = idleInhibitor.enabled ? false : true
     }
 }
-

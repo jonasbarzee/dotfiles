@@ -6,6 +6,7 @@ import Quickshell.Bluetooth
 Text {
     id: bluetoothWidget
 
+    font: Theme.defaultFont
     anchors.verticalCenter: parent.verticalCenter
 
     property BluetoothAdapter defaultBluetoothAdapter: Bluetooth.defaultAdapter 
@@ -36,11 +37,8 @@ Text {
             return "No Bluetooth Adapter found...";
         }
 
-        let bluetoothStr = "BLUTTH [";
-        let enabledStr = "Adapter: " + (bluetoothWidget.bluetoothAdapterEnabled ? "Enabled" : "Disabled");
-        // let stateStr = "State: " + bluetoothWidget.bluetoothAdapterState;
-        bluetoothStr += enabledStr + "]";
+        let enabledStr = bluetoothWidget.bluetoothAdapterEnabled ? "󰂯" : "󰂲";
 
-        return bluetoothStr
+        return enabledStr
     }
 }

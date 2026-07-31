@@ -6,11 +6,27 @@ import Quickshell.Services.UPower
 Text {
     id: batteryWidget
 
+    font: Theme.defaultFont
     anchors.verticalCenter: parent.verticalCenter
+
+    property bool onBattery: UPower.onBattery
+    property real percent: UPower.displayDevice.percentage * 100
+
     text: {
+
+        function getIcon(onBat: bool): string {
+            switch (onBat) {
+                case true: return "󱟞";
+                case false: return "󱟠";
+                default: return "󰂑";
+            }
+        }
+
+        let batteryStr;
+
         if (!UPower.displayDevice.ready) {
             return  "UPower is not ready."
         }
-        return "BAT: " + (UPower.displayDevice.percentage * 100).toFixed(0) + "%"
+        return getIcon(batteryWidget.onBattery) + " " + batteryWidget.percent + "%"
     }
 }

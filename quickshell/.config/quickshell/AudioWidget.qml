@@ -7,6 +7,7 @@ import Quickshell.Services.Mpris
 Text {
     id: audioWidget
 
+    font: Theme.defaultFont
     anchors.verticalCenter: parent.verticalCenter
 
     property bool pipewireServerReady: Pipewire.ready
@@ -42,25 +43,24 @@ Text {
 
     text: {
         if (!pipewireServerReady)
-            return "AUDIO [Connecting to Pipewire...]";
+            return "Connecting to audio server...";
 
-        let outputVolume = audioWidget.outputAudio ? (audioWidget.outputAudio.muted ? "Muted" : Math.round(audioWidget.outputAudio.volume * 100) + "%") : "0%";
+        let outputVolume = audioWidget.outputAudio ? (audioWidget.outputAudio.muted ? "󰝟 " : "󰖀 " + Math.round(audioWidget.outputAudio.volume * 100) + "%") : "0%";
         let outputDescription = output ? audioWidget.output.description : "No Output";
-        let outputStr = ["Output:", outputDescription, outputVolume].join(" ");
+        let outputStr = outputVolume;
 
-        let inputVolume = audioWidget.inputAudio ? (audioWidget.inputAudio.muted ? "Muted" : Math.round(audioWidget.inputAudio.volume * 100) + "%") : "0%";
+        let inputVolume = audioWidget.inputAudio ? (audioWidget.inputAudio.muted ? "󰍭 " : "󰍬 " + Math.round(audioWidget.inputAudio.volume * 100) + "%") : "0%";
         let inputDescription = input ? audioWidget.input.description : "No input";
-        let inputStr = ["Input:", inputDescription, inputVolume].join(" ");
+        let inputStr = inputVolume;
 
-        let player = currentMprisPlayer ? "Player: " + currentMprisPlayer.identity : "";
+        let player = currentMprisPlayer ? currentMprisPlayer.identity : "";
 
-        let audioDesc = audioWidget.currentTrack ? [
-            audioWidget.currentTrack || "Unknown Track",
-            audioWidget.currentArtist || "Unknown Artist",
-            audioWidget.currentAlbum || "Unknown Album"
-        ].join(" - ") : "";
+        let track = "󰝚 " + audioWidget.currentTrack;
+        let artist = " " + audioWidget.currentArtist;
+        let album = "󰀥 " + audioWidget.currentAlbum;
+        let audioDesc = [track, artist, album].join(" ");
 
-        let audioStr = "AUDIO [" + [outputStr, inputStr, player, audioDesc ].filter(s => s !== "") .join(" ") + "]";
+        let audioStr = [outputStr, inputStr, player, audioDesc].filter(s => s !== "") .join(" ");
 
         return audioStr
     }

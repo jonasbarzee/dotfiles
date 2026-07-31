@@ -11,6 +11,7 @@ Rectangle {
     radius: 5
 
     Text {
+        font: Theme.defaultFont
         anchors.centerIn: parent
         text: "⏻"
     }

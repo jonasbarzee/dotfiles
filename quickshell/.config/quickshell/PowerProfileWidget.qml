@@ -6,20 +6,20 @@ import Quickshell
 
 Text {
     id: powerProfileWidget
-
+    font: Theme.defaultFont
     anchors.verticalCenter: parent.verticalCenter
+
+    property int powerProfile: PowerProfiles.profile
     
     text: { 
-        let strn = "PWR PROFILE: "
-        let profile = PowerProfiles.profile.toString()
-        if (profile == '0') {
-            return strn + "Power Saver"
-
-        } else if (profile == "1") {
-            return strn + "Balanced"
-
-        } else if (profile == "2") {
-            return strn + "Preformance"
+        function getIcon(pwrProfile: int): string {
+            switch (pwrProfile) {
+                case 0: return " ";
+                case 1: return " "; // balanced
+                case 2: return " "; // preformance
+            }
         }
+
+        return getIcon(powerProfileWidget.powerProfile)
     }
 }

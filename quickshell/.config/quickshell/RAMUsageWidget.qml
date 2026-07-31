@@ -3,6 +3,9 @@ import Quickshell.Io
 
 Text {
     id: ramUsageWidget
+
+    font: Theme.defaultFont
+
     // in kB
     property int memoryTotal: 0
     property int memoryAvailable: 0
@@ -29,7 +32,21 @@ Text {
             }
         }
     }
+
     // converting kB -> Gb
     // example 16250000 kB -> 16.3 Gb
-    text: "RAM [Total: " + (Math.round((memoryTotal / 100000)) / 10) + " Available: " + (Math.round((memoryAvailable / 100000)) / 10) + " Used: " + (Math.round((memoryTotal - memoryAvailable) / 100000) / 10) + "]"
+    text: {
+        function toGb(kB: int): real {
+            return Math.round((kB / 100000)) / 10;
+        }
+
+        let memTotalGb = toGb(memoryTotal);
+        let memAvailableGb = toGb(memoryAvailable);
+        let memInUseGb = Math.round((memTotalGb - memAvailableGb) * 10) / 10;
+        let memInUsePercent = Math.round((memInUseGb / memTotalGb) * 100)
+
+        let memoryStr = " " + memInUsePercent + "%";
+
+        return memoryStr;
+    }
 }
