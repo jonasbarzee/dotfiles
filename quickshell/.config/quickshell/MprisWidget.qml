@@ -1,33 +1,38 @@
+// MprisWidget.qml
+
 import Quickshell.Services.Mpris
 import QtQuick
 
 Rectangle {
     id: mprisWidget
 
-    implicitWidth: 500
-    implicitHeight: 25
+    implicitWidth: mprisWidgetText.implicitWidth + 20
+    implicitHeight: mprisWidgetText.implicitHeight + 10
     radius: 5
 
+    anchors.verticalCenter: parent.verticalCenter
+
+    visible: mprisWidgetText.text !== ""
+
     property var mprisPlayers: Mpris.players.values
+
     property MprisPlayer currentPlayer: {
         for (let i = 0; i < mprisPlayers.length; i++) {
             if (mprisPlayers[i].isPlaying) {
                 return mprisPlayers[i];
             }
         }
-        return currentPlayer;
+        return null;
     }
-
-    DebugBox {}
 
     MouseArea {
         id: mprisWidgetMouseArea
         anchors.fill: parent
-        cursorShape: mprisWidget.currentPlayer.canControl ? Qt.PointingHandCursor : Qt.ArrowCursor
+        cursorShape: (mprisWidget.currentPlayer && mprisWidget.currentPlayer.canControl) ? Qt.PointingHandCursor : Qt.ArrowCursor
 
         onClicked: {
             if (mprisWidget.currentPlayer.canControl && mprisWidget.currentPlayer.canPlay && mprisWidget.currentPlayer.canPause) {
-                mprisWidget.currentPlayer.togglePlaying()
+                mprisWidget.currentPlayer.togglePlaying();
             }
         }
     }

@@ -8,8 +8,10 @@ Rectangle {
 
     required property var window
 
-    implicitWidth: 25
-    implicitHeight: 25
+    anchors.verticalCenter: parent.verticalCenter
+
+    implicitWidth: idleInhibitorText.implicitWidth + 20
+    implicitHeight: idleInhibitorText.implicitHeight + 10
     radius: 5
 
     IdleInhibitor {
@@ -19,6 +21,8 @@ Rectangle {
     }
 
     Text {
+        id: idleInhibitorText
+
         anchors.centerIn: parent
 
         font: Theme.defaultFont
