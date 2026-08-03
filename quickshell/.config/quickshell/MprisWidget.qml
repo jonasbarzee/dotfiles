@@ -1,36 +1,58 @@
 import Quickshell.Services.Mpris
 import QtQuick
 
-Text {
+Rectangle {
     id: mprisWidget
 
-    font: Theme.defaultFont
-    anchors.verticalCenter: parent.verticalCenter
+    implicitWidth: 500
+    implicitHeight: 25
+    radius: 5
 
     property var mprisPlayers: Mpris.players.values
-    property MprisPlayer currentMprisPlayer: {
+    property MprisPlayer currentPlayer: {
         for (let i = 0; i < mprisPlayers.length; i++) {
             if (mprisPlayers[i].isPlaying) {
                 return mprisPlayers[i];
             }
         }
-        return null;
+        return currentPlayer;
     }
 
-    property string currentTrack: currentMprisPlayer ? currentMprisPlayer.trackTitle : ""
-    property string currentArtist: currentMprisPlayer ? currentMprisPlayer.trackArtist : ""
-    property string currentAlbum: currentMprisPlayer ? currentMprisPlayer.trackAlbum : ""
+    DebugBox {}
 
-    text: {
-        let player = currentMprisPlayer ? currentMprisPlayer.identity : "";
+    MouseArea {
+        id: mprisWidgetMouseArea
+        anchors.fill: parent
+        cursorShape: mprisWidget.currentPlayer.canControl ? Qt.PointingHandCursor : Qt.ArrowCursor
 
-        let track = currentTrack ? "󰝚 " + currentTrack : "";
-        let artist = currentArtist ? " " + currentArtist : "";
-        let album = currentAlbum ? "󰀥 " + currentAlbum : "";
-
-        if (!player) {
-            return "";
+        onClicked: {
+            if (mprisWidget.currentPlayer.canControl && mprisWidget.currentPlayer.canPlay && mprisWidget.currentPlayer.canPause) {
+                mprisWidget.currentPlayer.togglePlaying()
+            }
         }
-        return [player, track, artist, album].filter(s => s !== "").join(" ");
+    }
+
+    Text {
+        id: mprisWidgetText
+
+        font: Theme.defaultFont
+        anchors.centerIn: parent
+
+        property string currentTrack: mprisWidget.currentPlayer ? mprisWidget.currentPlayer.trackTitle : ""
+        property string currentArtist: mprisWidget.currentPlayer ? mprisWidget.currentPlayer.trackArtist : ""
+        property string currentAlbum: mprisWidget.currentPlayer ? mprisWidget.currentPlayer.trackAlbum : ""
+
+        text: {
+            let player = mprisWidget.currentPlayer ? mprisWidget.currentPlayer.identity : "";
+
+            let track = currentTrack ? "󰝚 " + currentTrack : "";
+            let artist = currentArtist ? " " + currentArtist : "";
+            let album = currentAlbum ? "󰀥 " + currentAlbum : "";
+
+            if (!player) {
+                return "";
+            }
+            return [player, track, artist, album].filter(s => s !== "").join(" ");
+        }
     }
 }
