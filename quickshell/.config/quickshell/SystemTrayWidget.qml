@@ -1,3 +1,5 @@
+// SystemTrayWidget.qml
+
 pragma ComponentBehavior: Bound
 
 import QtQuick
@@ -5,13 +7,13 @@ import Quickshell.Services.SystemTray
 
 ListView {
     id: systemTrayList
-
-    required property var parentWindow
-
     width: contentWidth
     height: parent.height
     orientation: ListView.Horizontal
-    spacing: 8
+    anchors.verticalCenter: parent.verticalCenter
+
+    required property var parentWindow
+
     model: SystemTray.items
 
     delegate: MouseArea {
@@ -26,7 +28,7 @@ ListView {
 
         Image {
             anchors.fill: parent
-            anchors.margins: 4
+            anchors.margins: 6
             source: parent.modelData.icon
             fillMode: Image.PreserveAspectFit
             smooth: true

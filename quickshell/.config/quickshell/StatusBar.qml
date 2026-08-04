@@ -27,14 +27,13 @@ Scope {
                 anchors.verticalCenter: parent.verticalCenter
                 anchors.rightMargin: 10
 
-                spacing: 15
+                spacing: 10
 
                 IdleInhibitorWidget {
                     window: statusBarWindow
                 }
                 MprisWidget {}
                 AudioWidget {}
-                BluetoothWidget {}
                 NetworkConnectionWidget {}
                 CPUStatsWidget {}
                 RAMUsageWidget {}

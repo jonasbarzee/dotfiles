@@ -5,59 +5,54 @@ import QtQuick
 
 Rectangle {
     id: mprisWidget
-
+    anchors.verticalCenter: parent.verticalCenter
     implicitWidth: mprisWidgetText.implicitWidth + 20
     implicitHeight: mprisWidgetText.implicitHeight + 10
     radius: 5
-
-    anchors.verticalCenter: parent.verticalCenter
-
     visible: mprisWidgetText.text !== ""
 
-    property var mprisPlayers: Mpris.players.values
-
     property MprisPlayer currentPlayer: {
-        for (let i = 0; i < mprisPlayers.length; i++) {
-            if (mprisPlayers[i].isPlaying) {
-                return mprisPlayers[i];
-            }
-        }
+        let players = Mpris.players.values;
+        let playing = players.find(player => player.isPlaying && player.trackTitle);
+        if (playing)
+            return playing;
+        let paused = players.find(player => !player.isPlaying && player.trackTitle);
+        if (paused)
+            return paused;
         return null;
     }
+
+    property string currentPlayerIdentity: mprisWidget.currentPlayer ? mprisWidget.currentPlayer.identity : ""
+    property string currentTrack: mprisWidget.currentPlayer ? mprisWidget.currentPlayer.trackTitle : ""
+    property string currentArtist: mprisWidget.currentPlayer ? mprisWidget.currentPlayer.trackArtist : ""
+    property string currentAlbum: mprisWidget.currentPlayer ? mprisWidget.currentPlayer.trackAlbum : ""
 
     MouseArea {
         id: mprisWidgetMouseArea
         anchors.fill: parent
         cursorShape: (mprisWidget.currentPlayer && mprisWidget.currentPlayer.canControl) ? Qt.PointingHandCursor : Qt.ArrowCursor
-
         onClicked: {
-            if (mprisWidget.currentPlayer.canControl && mprisWidget.currentPlayer.canPlay && mprisWidget.currentPlayer.canPause) {
+            if (mprisWidget.currentPlayer.canControl && mprisWidget.currentPlayer.canPlay && mprisWidget.currentPlayer.canPause)
                 mprisWidget.currentPlayer.togglePlaying();
-            }
         }
     }
 
     Text {
         id: mprisWidgetText
-
         font: Theme.defaultFont
         anchors.centerIn: parent
 
-        property string currentTrack: mprisWidget.currentPlayer ? mprisWidget.currentPlayer.trackTitle : ""
-        property string currentArtist: mprisWidget.currentPlayer ? mprisWidget.currentPlayer.trackArtist : ""
-        property string currentAlbum: mprisWidget.currentPlayer ? mprisWidget.currentPlayer.trackAlbum : ""
-
         text: {
-            let player = mprisWidget.currentPlayer ? mprisWidget.currentPlayer.identity : "";
-
-            let track = currentTrack ? "󰝚 " + currentTrack : "";
-            let artist = currentArtist ? " " + currentArtist : "";
-            let album = currentAlbum ? "󰀥 " + currentAlbum : "";
-
-            if (!player) {
+            if (!mprisWidget.currentPlayer)
                 return "";
-            }
-            return [player, track, artist, album].filter(s => s !== "").join(" ");
+
+            let playing = mprisWidget.currentPlayer.isPlaying ? "" : "";
+            let player = mprisWidget.currentPlayerIdentity ? mprisWidget.currentPlayerIdentity : "";
+            let track = mprisWidget.currentTrack ? "󰝚 " + mprisWidget.currentTrack : "";
+            let artist = mprisWidget.currentArtist ? " " + mprisWidget.currentArtist : "";
+            let album = mprisWidget.currentAlbum ? "󰀥 " + mprisWidget.currentAlbum : "";
+
+            return [playing, player, track, artist, album].filter(s => s !== "").join(" ");
         }
     }
 }

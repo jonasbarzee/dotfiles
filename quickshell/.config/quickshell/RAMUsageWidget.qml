@@ -3,7 +3,7 @@ import Quickshell.Io
 
 Text {
     id: ramUsageWidget
-
+    anchors.verticalCenter: parent.verticalCenter
     font: Theme.defaultFont
 
     // in kB
@@ -11,42 +11,36 @@ Text {
     property int memoryAvailable: 0
     property int memoryInUse: 0
 
-    anchors.verticalCenter: parent.verticalCenter
+    function asGb(kB: int): real {
+        return Math.round((kB / 100000)) / 10;
+    }
+
+    function asPercent(total: int, used: int): int {
+        return Math.round((used / total) * 100);
+    }
+
+    function calculateInUse(total: int, available: int): int {
+        return total - available;
+    }
 
     Process {
         id: ramUsageProcess
         running: true
-
-        command: ["sh", "-c", "while true; do awk '/MemTotal/ {print \"T:\"$2} /MemAvailable/ {print \"A:\"$2}' /proc/meminfo; sleep 2; done"]
-
+        command: ["sh", "-c", "while true; do awk '/MemTotal/ {print \"total:\"$2} /MemAvailable/ {print \"available:\"$2}' /proc/meminfo; sleep 2; done"]
         stdout: SplitParser {
             onRead: data => {
                 let split = data.split(":");
-
-                if (split[0] == "T") {
-                    ramUsageWidget.memoryTotal = parseInt(split[1]);
-                }
-                if (split[0] == "A") {
-                    ramUsageWidget.memoryAvailable = parseInt(split[1]);
+                let key = split[0], val = parseInt(split[1]);
+                switch (key) {
+                    case "total": ramUsageWidget.memoryTotal = val
+                    case "available": ramUsageWidget.memoryAvailable = val
                 }
             }
         }
     }
 
-    // converting kB -> Gb
-    // example 16250000 kB -> 16.3 Gb
     text: {
-        function toGb(kB: int): real {
-            return Math.round((kB / 100000)) / 10;
-        }
-
-        let memTotalGb = toGb(memoryTotal);
-        let memAvailableGb = toGb(memoryAvailable);
-        let memInUseGb = Math.round((memTotalGb - memAvailableGb) * 10) / 10;
-        let memInUsePercent = Math.round((memInUseGb / memTotalGb) * 100)
-
-        let memoryStr = " " + memInUsePercent + "%";
-
-        return memoryStr;
+        let memInUsePercent = asPercent(memoryTotal, calculateInUse(memoryTotal, memoryAvailable));
+        return " " + memInUsePercent + "%";
     }
 }

@@ -1,17 +1,25 @@
+// CPUStatusWidget.qml
+
 import QtQuick
 import Quickshell.Io
 
 Text {
     id: cpuStatsWidget
-
-    property int usage: 0
-    property int total_prev: 0
-    property int idle_prev: 0
-
-    property int currentTemperature: 0
-
     font: Theme.defaultFont
     anchors.verticalCenter: parent.verticalCenter
+
+    property int usage: 0
+    property int total_prev: -1
+    property int idle_prev: -1
+    property int currentTemperature: 0
+
+    function fmtTemp(temp: int): int {
+        return Math.round(temp / 1000);
+    }
+
+    function fmtUsage(totalDelta: int, idleDelta: int): int {
+        return Math.round(100 * (totalDelta - idleDelta) / totalDelta);
+    }
 
     Process {
         id: cpuTemperatureProcess
@@ -23,7 +31,7 @@ Text {
             onRead: data => {
                 let val = parseInt(data.trim());
                 if (!isNaN(val)) {
-                    cpuStatsWidget.currentTemperature = Math.round(val / 1000);
+                    cpuStatsWidget.currentTemperature = cpuStatsWidget.fmtTemp(val);
                 }
             }
         }
@@ -38,22 +46,24 @@ Text {
         stdout: SplitParser {
             onRead: data => {
                 let split = data.split(" ");
+                if (split.length < 2)
+                    return;
 
-                if (split.length >= 2) {
-                    let currentTotal = parseInt(split[0]);
-                    let currentIdle = parseInt(split[1]);
+                let currentTotal = parseInt(split[0]);
+                let currentIdle = parseInt(split[1]);
 
-                    if (cpuStatsWidget.total_prev > 0) {
-                        let totalDelta = currentTotal - cpuStatsWidget.total_prev;
-                        let idleDelta = currentIdle - cpuStatsWidget.idle_prev;
-
-                        if (totalDelta > 0) {
-                            cpuStatsWidget.usage = Math.round(100 * (totalDelta - idleDelta) / totalDelta);
-                        }
-                    }
+                // if we don't have previous reading we can't set usage yet
+                // so we just store this first initial reading
+                if (cpuStatsWidget.total_prev == -1) {
                     cpuStatsWidget.total_prev = currentTotal;
                     cpuStatsWidget.idle_prev = currentIdle;
+                    return;
                 }
+
+                // we have a previous reading, so calcuate deltas and usage
+                let totalDelta = currentTotal - cpuStatsWidget.total_prev;
+                let idleDelta = currentIdle - cpuStatsWidget.idle_prev;
+                cpuStatsWidget.usage = cpuStatsWidget.fmtUsage(totalDelta, idleDelta);
             }
         }
     }

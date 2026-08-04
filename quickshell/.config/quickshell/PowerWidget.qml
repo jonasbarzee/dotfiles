@@ -4,27 +4,28 @@ import QtQuick
 import Quickshell.Io
 
 Rectangle {
-    id: powerButton
-
-    implicitWidth: 25
-    implicitHeight: 25
+    id: powerWidget
+    implicitWidth: powerWidgetText.implicitWidth + 20
+    implicitHeight: powerWidgetText.implicitHeight + 10
+    anchors.verticalCenter: parent.verticalCenter
     radius: 5
 
     Text {
+        id: powerWidgetText
         font: Theme.defaultFont
         anchors.centerIn: parent
         text: "⏻"
     }
     
     MouseArea {
-        id: powerMouseArea
+        id: powerWidgetMouseArea
         anchors.fill: parent
         cursorShape: Qt.PointingHandCursor
-        onClicked: wlogoutProcess.startDetached() 
+        onClicked: powerWidgetProcess.startDetached() 
     }
 
     Process {
-        id: wlogoutProcess
+        id: powerWidgetProcess
         command: ["wlogout"]
     }
 }

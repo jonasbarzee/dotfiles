@@ -6,9 +6,10 @@ import Quickshell.Io
 
 Rectangle {
     id: networkConnectionWidget
-
+    anchors.verticalCenter: parent.verticalCenter
     implicitWidth: networkConnectionWidgetText.implicitWidth + 20
     implicitHeight: networkConnectionWidgetText.implicitHeight + 10
+    radius: 5
 
     property string ipAddress: ""
     property bool altView: false

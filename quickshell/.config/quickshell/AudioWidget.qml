@@ -6,16 +6,26 @@ import Quickshell.Services.Pipewire
 
 Rectangle {
     id: audioWidget
-
+    anchors.verticalCenter: parent.verticalCenter
     implicitWidth: audioWidgetText.implicitWidth + 20
     implicitHeight: audioWidgetText.implicitHeight + 10
     radius: 5
 
-    anchors.verticalCenter: parent.verticalCenter
-
     property bool pipewireServerReady: Pipewire.ready
+
     property PwNode output: Pipewire.defaultAudioSink
+    property PwNodeAudio outputAudio: output ? output.audio : null
+    property real outputVol: if (outputAudio)
+        outputAudio.volume
+    property bool outputMuted: if (outputAudio)
+        outputAudio.muted
+
     property PwNode input: Pipewire.defaultAudioSource
+    property PwNodeAudio inputAudio: input ? input.audio : null
+    property real inputVol: if (inputAudio)
+        inputAudio.volume
+    property bool inputMuted: if (inputAudio)
+        inputAudio.muted
 
     PwObjectTracker {
         id: outputTracker
@@ -27,8 +37,9 @@ Rectangle {
         objects: [audioWidget.input]
     }
 
-    property PwNodeAudio outputAudio: output ? output.audio : null
-    property PwNodeAudio inputAudio: input ? input.audio : null
+    function fmtVol(vol: real): int {
+        return Math.round(vol * 100);
+    }
 
     MouseArea {
         id: audioWidgetMouseArea
@@ -39,29 +50,20 @@ Rectangle {
 
     Process {
         id: audioWidgetProcess
-        command: ["wiremix"]
+        command: ["kitty", "-e", "wiremix"]
     }
 
     Text {
         id: audioWidgetText
         anchors.centerIn: parent
-
         font: Theme.defaultFont
-
         text: {
             if (!audioWidget.pipewireServerReady)
                 return "Connecting to audio server...";
 
-            let outputVolume = audioWidget.outputAudio ? (audioWidget.outputAudio.muted ? "󰝟 " : "󰖀 " + Math.round(audioWidget.outputAudio.volume * 100) + "%") : "0%";
-            let outputDescription = audioWidget.output ? audioWidget.output.description : "No Output";
-            let outputStr = outputVolume;
-
-            let inputVolume = audioWidget.inputAudio ? (audioWidget.inputAudio.muted ? "󰍭 " : "󰍬 " + Math.round(audioWidget.inputAudio.volume * 100) + "%") : "0%";
-            let inputDescription = audioWidget.input ? audioWidget.input.description : "No input";
-            let inputStr = inputVolume;
-            let audioStr = [outputStr, inputStr].filter(s => s !== "").join(" ");
-
-            return audioStr;
+            let outStr = (!audioWidget.outputMuted) ? "󰖀 " + audioWidget.fmtVol(audioWidget.outputVol) + "%" : "󰝟";
+            let inStr = (!audioWidget.inputMuted) ? "󰍬 " + audioWidget.fmtVol(audioWidget.inputVol) + "%" : "󰍭";
+            return [outStr, inStr].join(" ");
         }
     }
 }

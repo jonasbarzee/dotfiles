@@ -5,14 +5,12 @@ import QtQuick
 
 Rectangle {
     id: idleInhibitorButton
-
-    required property var window
-
     anchors.verticalCenter: parent.verticalCenter
-
     implicitWidth: idleInhibitorText.implicitWidth + 20
     implicitHeight: idleInhibitorText.implicitHeight + 10
     radius: 5
+
+    required property var window
 
     IdleInhibitor {
         id: idleInhibitor
@@ -22,12 +20,9 @@ Rectangle {
 
     Text {
         id: idleInhibitorText
-
         anchors.centerIn: parent
-
         font: Theme.defaultFont
-
-        text: idleInhibitor.enabled ? "󰛐 " : "󰛑 "
+        text: idleInhibitor.enabled ? "󰛐" : "󰛑"
     }
 
     MouseArea {
