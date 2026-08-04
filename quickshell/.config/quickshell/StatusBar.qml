@@ -34,7 +34,7 @@ Scope {
                 }
                 MprisWidget {}
                 AudioWidget {}
-                NetworkConnectionWidget {}
+                NetworkConnWidget {}
                 CPUStatsWidget {}
                 RAMUsageWidget {}
                 BrightnessWidget {}

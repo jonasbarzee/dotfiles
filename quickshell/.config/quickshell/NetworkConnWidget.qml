@@ -1,20 +1,17 @@
-// NetworkConnectionWidget.qml
+// NetworkConnWidget.qml
 
 import QtQuick
 import Quickshell.Networking
 import Quickshell.Io
 
 Rectangle {
-    id: networkConnectionWidget
+    id: networkConnWidget
     anchors.verticalCenter: parent.verticalCenter
-    implicitWidth: networkConnectionWidgetText.implicitWidth + 20
-    implicitHeight: networkConnectionWidgetText.implicitHeight + 10
+    implicitWidth: networkConnWidgetText.implicitWidth + 20
+    implicitHeight: networkConnWidgetText.implicitHeight + 10
     radius: 5
 
-    property string ipAddress: ""
-    property bool altView: false
-
-    property string connectionStatus: {
+    property string connStatus: {
         switch (Networking.connectivity) {
         case 1:
             return "Portal";
@@ -30,30 +27,26 @@ Rectangle {
     }
 
     property Network currentNetwork: {
-        if (connectionStatus === "Connected") {
-            let devices = Networking.devices.values;
-            for (let i = 0; i < devices.length; i++) {
-                let networks = devices[i].networks.values;
-
-                for (let j = 0; j < networks.length; j++) {
-                    if (networks[j].connected) {
-                        return networks[j];
-                    }
-                }
+        for (const device of Networking.devices.values) {
+            for (const network of device.networks.values) {
+                if (network.connected)
+                    return network;
             }
         }
         return null;
     }
 
-    property string currentNetworkName: currentNetwork ? currentNetwork.name : ""
-    property NetworkDevice currentNetworkDevice: currentNetwork ? currentNetwork.device : null
-    property string backend: Networking.backend
     property int signalStrength: {
-        if (currentNetwork && currentNetwork.signalStrength !== undefined) {
+        if (currentNetwork && currentNetwork.signalStrength !== undefined)
             return Math.round(currentNetwork.signalStrength * 100);
-        }
         return -1;
     }
+
+    property bool altView: false
+    property string ipAddress: ""
+    property string backend: Networking.backend
+    property string currentNetworkName: currentNetwork ? currentNetwork.name : ""
+    property NetworkDevice currentNetworkDevice: currentNetwork ? currentNetwork.device : null
 
     function getNetworkString(device: NetworkDevice): string {
         let wifi = "󰖩 ";
@@ -80,34 +73,30 @@ Rectangle {
 
         stdout: SplitParser {
             onRead: data => {
-                networkConnectionWidget.ipAddress = data.trim();
+                networkConnWidget.ipAddress = data.trim();
             }
         }
     }
 
     MouseArea {
+        id: networkConnWidgetMouseArea
         anchors.fill: parent
         cursorShape: Qt.PointingHandCursor
         onClicked: {
-            if (networkConnectionWidget.altView) {
-                networkConnectionWidget.altView = false;
+            if (networkConnWidget.altView) {
+                networkConnWidget.altView = false;
             } else {
-                networkConnectionWidget.altView = true;
+                networkConnWidget.altView = true;
                 ipProcess.running = true;
             }
         }
     }
 
     Text {
-        id: networkConnectionWidgetText
+        id: networkConnWidgetText
         font: Theme.defaultFont
         anchors.centerIn: parent
-
-        text: {
-            if (networkConnectionWidget.connectionStatus !== "Connected") {
-                return networkConnectionWidget.connectionStatus;
-            }
-            return networkConnectionWidget.getNetworkString(networkConnectionWidget.currentNetworkDevice);
-        }
+        text: networkConnWidget.connStatus !== "Connected" ? networkConnWidget.connStatus : networkConnWidget.getNetworkString(networkConnWidget.currentNetworkDevice);
+        
     }
 }

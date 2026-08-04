@@ -34,6 +34,7 @@ Text {
                 switch (key) {
                     case "total": ramUsageWidget.memoryTotal = val
                     case "available": ramUsageWidget.memoryAvailable = val
+                    // fallthrough
                 }
             }
         }

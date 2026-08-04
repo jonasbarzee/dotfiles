@@ -13,19 +13,15 @@ Rectangle {
 
     property bool pipewireServerReady: Pipewire.ready
 
-    property PwNode output: Pipewire.defaultAudioSink
+    property PwNode output: Pipewire.defaultAudioSource
     property PwNodeAudio outputAudio: output ? output.audio : null
-    property real outputVol: if (outputAudio)
-        outputAudio.volume
-    property bool outputMuted: if (outputAudio)
-        outputAudio.muted
+    property real outputVol: outputAudio ? outputAudio.volume : null
+    property bool outputMuted: outputAudio ? outputAudio.muted : null
 
     property PwNode input: Pipewire.defaultAudioSource
     property PwNodeAudio inputAudio: input ? input.audio : null
-    property real inputVol: if (inputAudio)
-        inputAudio.volume
-    property bool inputMuted: if (inputAudio)
-        inputAudio.muted
+    property real inputVol: inputAudio ? inputAudio.volume : null
+    property bool inputMuted: inputAudio ? inputAudio.muted : null
 
     PwObjectTracker {
         id: outputTracker

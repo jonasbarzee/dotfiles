@@ -10,7 +10,7 @@ internal BatteryWidget BatteryWidget.qml
 internal BrightnessWidget BrightnessWidget.qml
 internal RAMUsageWidget RAMUsageWidget.qml
 internal PowerProfileWidget PowerProfileWidget.qml
-internal NetworkConnectionWidget NetworkConnectionWidget.qml
+internal NetworkConnWidget NetworkConnWidget.qml
 internal AudioWidget AudioWidget.qml
 internal IdleInhibitorWidget IdleInhibitorWidget.qml
 internal CPUStatsWidget CPUStatsWidget.qml
