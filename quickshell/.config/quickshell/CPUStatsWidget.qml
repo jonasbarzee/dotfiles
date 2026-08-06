@@ -3,23 +3,13 @@
 import QtQuick
 import Quickshell.Io
 
-Text {
+BaseWidget {
     id: cpuStatsWidget
-    font: Theme.defaultFont
-    anchors.verticalCenter: parent.verticalCenter
-
     property int usage: 0
     property int total_prev: -1
     property int idle_prev: -1
     property int currentTemperature: 0
-
-    function fmtTemp(temp: int): int {
-        return Math.round(temp / 1000);
-    }
-
-    function fmtUsage(totalDelta: int, idleDelta: int): int {
-        return Math.round(100 * (totalDelta - idleDelta) / totalDelta);
-    }
+    text: " " + cpuStatsWidget.usage + "% " + "" + cpuStatsWidget.currentTemperature + "C"
 
     Process {
         id: cpuTemperatureProcess
@@ -68,5 +58,11 @@ Text {
         }
     }
 
-    text: " " + usage + "% " + "" + currentTemperature + "C"
+    function fmtTemp(temp: int): int {
+        return Math.round(temp / 1000);
+    }
+
+    function fmtUsage(totalDelta: int, idleDelta: int): int {
+        return Math.round(100 * (totalDelta - idleDelta) / totalDelta);
+    }
 }

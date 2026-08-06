@@ -1,10 +1,14 @@
+// RAMUsageWidget.qml
+
 import QtQuick
 import Quickshell.Io
 
-Text {
+Rectangle {
     id: ramUsageWidget
-    anchors.verticalCenter: parent.verticalCenter
-    font: Theme.defaultFont
+    implicitWidth: ramUsageText.implicitWidth + 20
+    implicitHeight: parent.implicitHeight
+    radius: 5
+    color: Theme.defaultColor
 
     // in kB
     property int memoryTotal: 0
@@ -23,6 +27,17 @@ Text {
         return total - available;
     }
 
+    Text {
+        id: ramUsageText
+        anchors.centerIn: parent
+        font: Theme.defaultFont
+
+        text: {
+            let memInUsePercent = ramUsageWidget.asPercent(ramUsageWidget.memoryTotal, ramUsageWidget.calculateInUse(ramUsageWidget.memoryTotal, ramUsageWidget.memoryAvailable));
+            return " " + memInUsePercent + "%";
+        }
+    }
+
     Process {
         id: ramUsageProcess
         running: true
@@ -32,16 +47,13 @@ Text {
                 let split = data.split(":");
                 let key = split[0], val = parseInt(split[1]);
                 switch (key) {
-                    case "total": ramUsageWidget.memoryTotal = val
-                    case "available": ramUsageWidget.memoryAvailable = val
-                    // fallthrough
+                case "total":
+                    ramUsageWidget.memoryTotal = val;
+                case "available":
+                    ramUsageWidget.memoryAvailable = val;
+                // fallthrough
                 }
             }
         }
-    }
-
-    text: {
-        let memInUsePercent = asPercent(memoryTotal, calculateInUse(memoryTotal, memoryAvailable));
-        return " " + memInUsePercent + "%";
     }
 }

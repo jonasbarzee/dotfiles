@@ -4,47 +4,55 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import Quickshell.Services.SystemTray
+import Quickshell
 
-ListView {
-    id: systemTrayList
-    width: contentWidth
-    height: parent.height
-    orientation: ListView.Horizontal
-    anchors.verticalCenter: parent.verticalCenter
+Rectangle {
+    id: systemTrayWidget
+    implicitWidth: systemTrayList.width
+    implicitHeight: parent.implicitHeight
+    radius: 5
+    color: Theme.defaultColor
 
-    required property var parentWindow
+    required property PanelWindow parentWindow
 
-    model: SystemTray.items
+    ListView {
+        id: systemTrayList
+        width: contentWidth
+        height: parent.height
+        orientation: ListView.Horizontal
+        anchors.verticalCenter: parent.verticalCenter
 
-    delegate: MouseArea {
-        required property var modelData
 
-        width: height
-        height: systemTrayList.height
+        model: SystemTray.items
 
-        hoverEnabled: true
-        acceptedButtons: Qt.LeftButton | Qt.RightButton
-        cursorShape: Qt.PointingHandCursor
+        delegate: MouseArea {
+            width: height
+            height: systemTrayList.height
+            acceptedButtons: Qt.LeftButton | Qt.RightButton
+            cursorShape: Qt.PointingHandCursor
 
-        Image {
-            anchors.fill: parent
-            anchors.margins: 6
-            source: parent.modelData.icon
-            fillMode: Image.PreserveAspectFit
-            smooth: true
-        }
+            required property var modelData
 
-        onClicked: mouse => {
-            if (mouse.button === Qt.LeftButton) {
-                modelData.activate();
-            } else if (mouse.button === Qt.RightButton) {
-                // Using width - mouse.x and height - mouse.y so that the popup menu spawns in the correct place
-                modelData.display(systemTrayList.parentWindow, systemTrayList.parentWindow.width - mouse.x, systemTrayList.parentWindow.height - mouse.y);
+            Image {
+                anchors.fill: parent
+                anchors.margins: 6
+                source: parent.modelData.icon
+                fillMode: Image.PreserveAspectFit
+                smooth: true
             }
-        }
 
-        onWheel: wheel => {
-            modelData.scroll(wheel.angleDelta.y, false);
+            onClicked: mouse => {
+                if (mouse.button === Qt.LeftButton) {
+                    modelData.activate();
+                } else if (mouse.button === Qt.RightButton) {
+                    // Using width - mouse.x and height - mouse.y so that the popup menu spawns in the correct place
+                    modelData.display(systemTrayWidget.parentWindow, systemTrayWidget.parentWindow.width - mouse.x, systemTrayWidget.parentWindow.height - mouse.y);
+                }
+            }
+
+            onWheel: wheel => {
+                modelData.scroll(wheel.angleDelta.y, false);
+            }
         }
     }
 }

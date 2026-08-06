@@ -15,3 +15,6 @@ internal AudioWidget AudioWidget.qml
 internal IdleInhibitorWidget IdleInhibitorWidget.qml
 internal CPUStatsWidget CPUStatsWidget.qml
 internal MprisWidget MprisWidget.qml
+internal WorkspacesWidget WorkspacesWidget.qml
+internal TitleWidget TitleWidget.qml
+internal BaseWidget BaseWidget.qml

@@ -1,11 +1,9 @@
 import QtQuick
 import Quickshell.Io
 
-Text {
+BaseWidget {
     id: brightnessWidget
-    font: Theme.defaultFont
-    anchors.verticalCenter: parent.verticalCenter
-
+    text: " " + currentBrightness + "%"
     property int currentBrightness: 0
 
     Process {
@@ -21,5 +19,4 @@ Text {
             }
         }
     }
-    text: " " + currentBrightness + "%"
 }

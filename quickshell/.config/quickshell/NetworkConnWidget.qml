@@ -4,12 +4,8 @@ import QtQuick
 import Quickshell.Networking
 import Quickshell.Io
 
-Rectangle {
+BaseWidget {
     id: networkConnWidget
-    anchors.verticalCenter: parent.verticalCenter
-    implicitWidth: networkConnWidgetText.implicitWidth + 20
-    implicitHeight: networkConnWidgetText.implicitHeight + 10
-    radius: 5
 
     property string connStatus: {
         switch (Networking.connectivity) {
@@ -35,35 +31,24 @@ Rectangle {
         }
         return null;
     }
-
+    property string currentNetworkName: currentNetwork ? currentNetwork.name : ""
+    property NetworkDevice currentNetworkDevice: currentNetwork ? currentNetwork.device : null
     property int signalStrength: {
         if (currentNetwork && currentNetwork.signalStrength !== undefined)
             return Math.round(currentNetwork.signalStrength * 100);
         return -1;
     }
-
     property bool altView: false
     property string ipAddress: ""
-    property string backend: Networking.backend
-    property string currentNetworkName: currentNetwork ? currentNetwork.name : ""
-    property NetworkDevice currentNetworkDevice: currentNetwork ? currentNetwork.device : null
 
-    function getNetworkString(device: NetworkDevice): string {
-        let wifi = "󰖩 ";
-        let wired = " ";
-
-        if (altView) {
-            return ipAddress ? "󰩠 " + ipAddress : "󰩠 ...";
-        }
-
-        if (!device) {
-            return wifi;
-        }
-
-        if (currentNetwork && currentNetwork.signalStrength !== undefined) {
-            return wifi + currentNetworkName + "(" + signalStrength + "%" + ")";
+    text: networkConnWidget.connStatus !== "Connected" ? networkConnWidget.connStatus : networkConnWidget.getNetworkString(networkConnWidget.currentNetworkDevice)
+    onClicked: {
+        if (networkConnWidget.altView) {
+            networkConnWidget.altView = false;
+            ipProcess.running = false;
         } else {
-            return wired;
+            networkConnWidget.altView = true;
+            ipProcess.running = true;
         }
     }
 
@@ -78,25 +63,17 @@ Rectangle {
         }
     }
 
-    MouseArea {
-        id: networkConnWidgetMouseArea
-        anchors.fill: parent
-        cursorShape: Qt.PointingHandCursor
-        onClicked: {
-            if (networkConnWidget.altView) {
-                networkConnWidget.altView = false;
-            } else {
-                networkConnWidget.altView = true;
-                ipProcess.running = true;
-            }
-        }
-    }
+    function getNetworkString(device: NetworkDevice): string {
+        let wifi = "󰖩 ";
+        let wired = " ";
 
-    Text {
-        id: networkConnWidgetText
-        font: Theme.defaultFont
-        anchors.centerIn: parent
-        text: networkConnWidget.connStatus !== "Connected" ? networkConnWidget.connStatus : networkConnWidget.getNetworkString(networkConnWidget.currentNetworkDevice);
-        
+        if (altView)
+            return ipAddress ? "󰩠 " + ipAddress : "󰩠 ...";
+        if (!device)
+            return wifi;
+        if (currentNetwork && currentNetwork.signalStrength !== undefined)
+            return wifi + currentNetworkName + "(" + signalStrength + "%" + ")";
+
+        return wired;
     }
 }
