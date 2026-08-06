@@ -6,6 +6,7 @@ import Quickshell.Io
 BaseWidget {
     id: powerWidget
     text: "⏻"
+    clickable: true
     onClicked: powerWidgetProcess.startDetached()
 
     Process {

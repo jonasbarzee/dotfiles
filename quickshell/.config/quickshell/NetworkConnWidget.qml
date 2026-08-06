@@ -6,7 +6,6 @@ import Quickshell.Io
 
 BaseWidget {
     id: networkConnWidget
-
     property string connStatus: {
         switch (Networking.connectivity) {
         case 1:
@@ -42,6 +41,7 @@ BaseWidget {
     property string ipAddress: ""
 
     text: networkConnWidget.connStatus !== "Connected" ? networkConnWidget.connStatus : networkConnWidget.getNetworkString(networkConnWidget.currentNetworkDevice)
+    clickable: true
     onClicked: {
         if (networkConnWidget.altView) {
             networkConnWidget.altView = false;

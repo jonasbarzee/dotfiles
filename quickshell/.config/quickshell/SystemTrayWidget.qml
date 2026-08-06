@@ -6,14 +6,10 @@ import QtQuick
 import Quickshell.Services.SystemTray
 import Quickshell
 
-Rectangle {
+BaseWidget {
     id: systemTrayWidget
-    implicitWidth: systemTrayList.width
-    implicitHeight: parent.implicitHeight
-    radius: 5
-    color: Theme.defaultColor
-
     required property PanelWindow parentWindow
+    implicitWidth: systemTrayList.width
 
     ListView {
         id: systemTrayList
@@ -21,17 +17,15 @@ Rectangle {
         height: parent.height
         orientation: ListView.Horizontal
         anchors.verticalCenter: parent.verticalCenter
-
-
         model: SystemTray.items
 
         delegate: MouseArea {
+            required property var modelData
+
             width: height
             height: systemTrayList.height
             acceptedButtons: Qt.LeftButton | Qt.RightButton
             cursorShape: Qt.PointingHandCursor
-
-            required property var modelData
 
             Image {
                 anchors.fill: parent

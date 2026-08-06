@@ -6,6 +6,7 @@ import Quickshell.Services.UPower
 BaseWidget {
     id: powerProfileWidget
     text: powerProfileWidget.getIcon(powerProfileWidget.powerProfile)
+    clickable: true
     onClicked: {
         powerProfileWidget.powerProfile += 1;
 

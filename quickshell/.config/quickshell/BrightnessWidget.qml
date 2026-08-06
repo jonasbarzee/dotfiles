@@ -3,8 +3,8 @@ import Quickshell.Io
 
 BaseWidget {
     id: brightnessWidget
-    text: " " + currentBrightness + "%"
     property int currentBrightness: 0
+    text: " " + currentBrightness + "%"
 
     Process {
         id: brightnessProcess

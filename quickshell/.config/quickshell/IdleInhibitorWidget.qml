@@ -5,10 +5,10 @@ import QtQuick
 
 BaseWidget {
     id: idleInhibitorButton
-    text: idleInhibitor.enabled ? "󰛐" : "󰛑"
-    onClicked: idleInhibitor.enabled = idleInhibitor.enabled ? false : true
-
     required property var window
+    clickable: true
+    onClicked: idleInhibitor.enabled = idleInhibitor.enabled ? false : true
+    text: idleInhibitor.enabled ? "󰛐" : "󰛑"
 
     IdleInhibitor {
         id: idleInhibitor

@@ -15,25 +15,26 @@ BaseWidget {
             return paused;
         return null;
     }
-    property string currentPlayerIdentity: mprisWidget.currentPlayer ? mprisWidget.currentPlayer.identity : ""
-    property string currentTrack: mprisWidget.currentPlayer ? mprisWidget.currentPlayer.trackTitle : ""
-    property string currentArtist: mprisWidget.currentPlayer ? mprisWidget.currentPlayer.trackArtist : ""
-    property string currentAlbum: mprisWidget.currentPlayer ? mprisWidget.currentPlayer.trackAlbum : ""
+    property string currentPlayerIdentity: currentPlayer ? currentPlayer.identity : ""
+    property string currentTrack: currentPlayer ? currentPlayer.trackTitle : ""
+    property string currentArtist: currentPlayer ? currentPlayer.trackArtist : ""
+    property string currentAlbum: currentPlayer ? currentPlayer.trackAlbum : ""
 
     visible: text !== ""
+    clickable: true
     onClicked: {
-        if (mprisWidget.currentPlayer.canControl && mprisWidget.currentPlayer.canPlay && mprisWidget.currentPlayer.canPause)
-            mprisWidget.currentPlayer.togglePlaying();
+        if (currentPlayer.canControl && currentPlayer.canPlay && currentPlayer.canPause)
+            currentPlayer.togglePlaying();
     }
     text: {
-        if (!mprisWidget.currentPlayer)
+        if (!currentPlayer)
             return "";
 
-        let playing = mprisWidget.currentPlayer.isPlaying ? "" : "";
-        let player = mprisWidget.currentPlayerIdentity ? mprisWidget.currentPlayerIdentity : "";
-        let track = mprisWidget.currentTrack ? "󰝚 " + mprisWidget.currentTrack : "";
-        let artist = mprisWidget.currentArtist ? " " + mprisWidget.currentArtist : "";
-        let album = mprisWidget.currentAlbum ? "󰀥 " + mprisWidget.currentAlbum : "";
+        let playing = currentPlayer.isPlaying ? "" : "";
+        let player = currentPlayerIdentity ? currentPlayerIdentity : "";
+        let track = currentTrack ? "󰝚 " + currentTrack : "";
+        let artist = currentArtist ? " " + currentArtist : "";
+        let album = currentAlbum ? "󰀥 " + currentAlbum : "";
 
         return [playing, player, track, artist, album].filter(s => s !== "").join(" ");
     }

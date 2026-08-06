@@ -16,6 +16,7 @@ BaseWidget {
     property real inputVol: inputAudio ? inputAudio.volume : null
     property bool inputMuted: inputAudio ? inputAudio.muted : null
 
+    clickable: true
     onClicked: audioWidgetProcess.startDetached()
     text: {
         if (!audioWidget.pipewireServerReady)
