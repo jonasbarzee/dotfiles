@@ -25,15 +25,22 @@ Scope {
                 height: parent.height
                 anchors.right: parent.right
                 anchors.verticalCenter: parent.verticalCenter
-                anchors.rightMargin: 0
-                spacing: 5
+                anchors.rightMargin: Theme.margin
+                spacing: Theme.spacing
 
                 IdleInhibitorWidget {
                     window: statusBarWindow
                 }
-                AudioWidget {}
-                NetworkConnWidget {}
-                CPUStatsWidget {}
+                AudioWidget {
+                    showVol: false
+                }
+                NetworkConnWidget {
+                    showNetworkName: false
+                    showSignalStrength: false
+                }
+                CPUStatsWidget {
+                    showTemp: false
+                }
                 RAMUsageWidget {}
                 BrightnessWidget {}
                 PowerProfileWidget {}
@@ -59,8 +66,8 @@ Scope {
                 height: parent.height
                 anchors.left: parent.left
                 anchors.verticalCenter: parent.verticalCenter
-                anchors.leftMargin: 0
-                spacing: 10
+                anchors.leftMargin: Theme.margin
+                spacing: Theme.spacing
 
                 WorkspacesWidget {}
                 MprisWidget {}

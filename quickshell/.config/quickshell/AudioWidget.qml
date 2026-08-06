@@ -6,6 +6,7 @@ import Quickshell.Services.Pipewire
 
 BaseWidget {
     id: audioWidget
+    required property bool showVol
     property bool pipewireServerReady: Pipewire.ready
     property PwNode output: Pipewire.defaultAudioSink
     property PwNodeAudio outputAudio: output ? output.audio : null
@@ -23,8 +24,13 @@ BaseWidget {
         if (!pipewireServerReady)
             return "Connecting to audio server...";
 
-        let outStr = (!outputMuted) ? "󰖀 " + fmtVol(outputVol) + "%" : "󰝟";
-        let inStr = (!inputMuted) ? "󰍬 " + fmtVol(inputVol) + "%" : "󰍭";
+        let outStr = (!outputMuted) ? "󰖀" : "󰝟";
+        let inStr = (!inputMuted) ? "󰍬" : "󰍭";
+        if (showVol && !outputMuted)
+            outStr += " " + fmtVol(outputVol) + "%";
+        if (showVol && !inputMuted)
+            inStr += " " + fmtVol(inputVol) + "%";
+
         return [outStr, inStr].join(" ");
     }
 

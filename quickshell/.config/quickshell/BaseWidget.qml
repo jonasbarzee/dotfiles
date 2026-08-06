@@ -6,7 +6,7 @@ Rectangle {
     id: root
 
     property bool clickable: false
-    property int maxWidth: -1
+    property int maxWidth: 0
 
     property alias text: widgetText.text
     property alias cursorShape: widgetMouseArea.cursorShape
@@ -15,10 +15,10 @@ Rectangle {
     signal clicked
 
     implicitWidth: widgetText.implicitWidth + 20
-    implicitHeight: widgetText.implicitHeight + 10
-    width: maxWidth > 0 ? Math.min(implicitWidth, maxWidth) : implicitWidth
+    implicitHeight: widgetText.implicitHeight + 5
+    width: maxWidth ? Math.min(implicitWidth, maxWidth) : implicitWidth
 
-    radius: 15
+    radius: Theme.radius
     color: Theme.defaultColor
 
     Text {
@@ -27,7 +27,7 @@ Rectangle {
         anchors.verticalCenter: parent.verticalCenter
         anchors.left: parent.left
         anchors.right: parent.right
-        anchors.margins: 10
+        anchors.margins: Theme.widgetTextMargin
 
         elide: Text.ElideRight
     }

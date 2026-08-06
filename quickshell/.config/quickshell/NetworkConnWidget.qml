@@ -6,6 +6,8 @@ import Quickshell.Io
 
 BaseWidget {
     id: networkConnWidget
+    required property bool showNetworkName
+    required property bool showSignalStrength
     property string connStatus: {
         switch (Networking.connectivity) {
         case 1:
@@ -40,14 +42,14 @@ BaseWidget {
     property bool altView: false
     property string ipAddress: ""
 
-    text: networkConnWidget.connStatus !== "Connected" ? networkConnWidget.connStatus : networkConnWidget.getNetworkString(networkConnWidget.currentNetworkDevice)
+    text: getNetworkString(currentNetworkDevice)
     clickable: true
     onClicked: {
-        if (networkConnWidget.altView) {
-            networkConnWidget.altView = false;
+        if (altView) {
+            altView = false;
             ipProcess.running = false;
         } else {
-            networkConnWidget.altView = true;
+            altView = true;
             ipProcess.running = true;
         }
     }
@@ -63,17 +65,27 @@ BaseWidget {
         }
     }
 
-    function getNetworkString(device: NetworkDevice): string {
-        let wifi = "󰖩 ";
-        let wired = " ";
+    function getNetworkString(): string {
+        let noInternet = "󰖪";
+        let wifi = "󰖩";
+        let wired = "";
 
+        if (!currentNetwork)
+            return noInternet;
         if (altView)
             return ipAddress ? "󰩠 " + ipAddress : "󰩠 ...";
-        if (!device)
-            return wifi;
-        if (currentNetwork && currentNetwork.signalStrength !== undefined)
-            return wifi + currentNetworkName + "(" + signalStrength + "%" + ")";
 
-        return wired;
+        let connStr = "";
+        if (currentNetwork.signalStrength !== undefined) {
+            connStr += wifi;
+            if (showSignalStrength)
+                connStr += " " + signalStrength + "%";
+        } else
+            connStr += wired;
+
+        if (showNetworkName)
+            connStr += " " + currentNetworkName;
+
+        return connStr;
     }
 }

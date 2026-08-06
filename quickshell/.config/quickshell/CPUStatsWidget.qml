@@ -5,11 +5,18 @@ import Quickshell.Io
 
 BaseWidget {
     id: cpuStatsWidget
+    required property bool showTemp
     property int usage: 0
     property int total_prev: -1
     property int idle_prev: -1
     property int currentTemperature: 0
-    text: " " + cpuStatsWidget.usage + "% " + "" + cpuStatsWidget.currentTemperature + "C"
+    text: {
+        let cpuStrn = " " + cpuStatsWidget.usage + "%"
+        if (showTemp)
+            cpuStrn +=  " " + cpuStatsWidget.currentTemperature + "C";
+
+        return cpuStrn
+    }
 
     Process {
         id: cpuTemperatureProcess
