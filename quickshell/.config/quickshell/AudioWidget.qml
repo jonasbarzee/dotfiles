@@ -7,10 +7,11 @@ import Quickshell.Services.Pipewire
 BaseWidget {
     id: audioWidget
     property bool pipewireServerReady: Pipewire.ready
-    property PwNode output: Pipewire.defaultAudioSource
+    property PwNode output: Pipewire.defaultAudioSink
     property PwNodeAudio outputAudio: output ? output.audio : null
     property real outputVol: outputAudio ? outputAudio.volume : null
     property bool outputMuted: outputAudio ? outputAudio.muted : null
+
     property PwNode input: Pipewire.defaultAudioSource
     property PwNodeAudio inputAudio: input ? input.audio : null
     property real inputVol: inputAudio ? inputAudio.volume : null
@@ -19,27 +20,26 @@ BaseWidget {
     clickable: true
     onClicked: audioWidgetProcess.startDetached()
     text: {
-        if (!audioWidget.pipewireServerReady)
+        if (!pipewireServerReady)
             return "Connecting to audio server...";
 
-        let outStr = (!audioWidget.outputMuted) ? "󰖀 " + audioWidget.fmtVol(audioWidget.outputVol) + "%" : "󰝟";
-        let inStr = (!audioWidget.inputMuted) ? "󰍬 " + audioWidget.fmtVol(audioWidget.inputVol) + "%" : "󰍭";
+        let outStr = (!outputMuted) ? "󰖀 " + fmtVol(outputVol) + "%" : "󰝟";
+        let inStr = (!inputMuted) ? "󰍬 " + fmtVol(inputVol) + "%" : "󰍭";
         return [outStr, inStr].join(" ");
-    }
-
-    Process {
-        id: audioWidgetProcess
-        command: ["kitty", "-e", "wiremix"]
     }
 
     PwObjectTracker {
         id: outputTracker
         objects: [audioWidget.output]
     }
-
     PwObjectTracker {
         id: inputTracker
         objects: [audioWidget.input]
+    }
+
+    Process {
+        id: audioWidgetProcess
+        command: ["kitty", "-e", "wiremix"]
     }
 
     function fmtVol(vol: real): int {

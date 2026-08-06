@@ -6,32 +6,37 @@ Rectangle {
     id: root
 
     property bool clickable: false
+    property int maxWidth: -1
+
     property alias text: widgetText.text
     property alias cursorShape: widgetMouseArea.cursorShape
-    property alias acceptedButtons: widgetMouseArea.acceptedButtons
     property alias widgetColor: root.color
 
     signal clicked
 
     implicitWidth: widgetText.implicitWidth + 20
     implicitHeight: widgetText.implicitHeight + 10
+    width: maxWidth > 0 ? Math.min(implicitWidth, maxWidth) : implicitWidth
+
     radius: 15
     color: Theme.defaultColor
 
     Text {
         id: widgetText
         font: Theme.defaultFont
-        anchors.centerIn: parent
+        anchors.verticalCenter: parent.verticalCenter
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.margins: 10
+
+        elide: Text.ElideRight
     }
 
     MouseArea {
         id: widgetMouseArea
-        enabled: root.clickable
         anchors.fill: parent
-        cursorShape: if (root.clickable)
-            Qt.PointingHandCursor
-        acceptedButtons: root.clickable ? Qt.LeftButton : Qt.NoButton
-        onClicked: if (root.clickable)
-            root.clicked()
+        enabled: root.clickable
+        cursorShape: root.clickable ? Qt.PointingHandCursor : Qt.ArrowCursor
+        onClicked: root.clicked()
     }
 }
