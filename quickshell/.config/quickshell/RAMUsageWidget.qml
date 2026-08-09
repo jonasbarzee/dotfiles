@@ -5,8 +5,7 @@ import Quickshell.Io
 
 BaseWidget {
     id: ramUsageWidget
-    // in kB
-    property int memoryTotal: 0
+    property int memoryTotal: 0  // all in kB
     property int memoryAvailable: 0
     property int memoryInUse: 0
     text: {

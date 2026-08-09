@@ -10,10 +10,16 @@ Scope {
 
         PanelWindow {
             id: statusBarWindow
+
+            DebugBox {
+                border.color: "purple"
+            }
             required property var modelData
-            implicitHeight: 30
+
             screen: modelData
-            color: Qt.color("transparent")
+            implicitHeight: Theme.statusBarHeight
+            color: Theme.statusBarColor
+
             anchors {
                 top: true
                 left: true
@@ -25,7 +31,7 @@ Scope {
                 height: parent.height
                 anchors.right: parent.right
                 anchors.verticalCenter: parent.verticalCenter
-                anchors.rightMargin: Theme.margin
+                anchors.rightMargin: Theme.statusBarMargin
                 spacing: Theme.spacing
 
                 IdleInhibitorWidget {
@@ -66,7 +72,7 @@ Scope {
                 height: parent.height
                 anchors.left: parent.left
                 anchors.verticalCenter: parent.verticalCenter
-                anchors.leftMargin: Theme.margin
+                anchors.leftMargin: Theme.statusBarMargin
                 spacing: Theme.spacing
 
                 WorkspacesWidget {}

@@ -5,6 +5,11 @@ import QtQuick
 Rectangle {
     id: root
 
+    DebugBox {
+        visible: false
+        border.color: "red"
+    }
+
     property bool clickable: false
     property int maxWidth: 0
 
@@ -14,20 +19,29 @@ Rectangle {
 
     signal clicked
 
-    implicitWidth: widgetText.implicitWidth + 20
-    implicitHeight: widgetText.implicitHeight + 5
+    implicitWidth: widgetText.implicitWidth + Theme.widgetTextHorizontalMargin
+    implicitHeight: widgetText.implicitHeight + Theme.widgetTextVerticalMargin
     width: maxWidth ? Math.min(implicitWidth, maxWidth) : implicitWidth
 
     radius: Theme.radius
-    color: Theme.defaultColor
+    color: Theme.primaryColor
+    anchors.verticalCenter: parent.verticalCenter
 
     Text {
         id: widgetText
+        DebugBox {
+            visible: false
+            border.color: "blue"
+        }
         font: Theme.defaultFont
-        anchors.verticalCenter: parent.verticalCenter
+        color: Theme.secondaryColor
+
+        // anchoring so that text eliding works correctly
         anchors.left: parent.left
         anchors.right: parent.right
-        anchors.margins: Theme.widgetTextMargin
+
+        anchors.leftMargin: Theme.widgetTextHorizontalMargin / 2
+        anchors.rightMargin: Theme.widgetTextHorizontalMargin / 2
 
         elide: Text.ElideRight
     }
