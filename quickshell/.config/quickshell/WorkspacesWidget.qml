@@ -19,22 +19,23 @@ BaseWidget {
             model: Hyprland.workspaces.values
 
             delegate: BaseWidget {
+                id: workspaceInstance
                 required property HyprlandWorkspace modelData
-                property string name: modelData.name.includes("special") ? modelData.name.split(":")[1][0] : modelData.name
+
+                property string name: !modelData.name.includes("special") ? modelData.name : modelData.name.split(":")[1][0]
+                property bool isSpecialActive: (workspacesRow.activeSpecialWorkspace === modelData.name)
 
                 clickable: true
                 onClicked: if (!modelData.active)
                     modelData.activate()
-                text: {
-                    let isSpecialActive = (workspacesRow.activeSpecialWorkspace === modelData.name);
-                    let workspaceStrn = name;
+                text: name
+                color: {
                     if (modelData.active || isSpecialActive)
-                        workspaceStrn += "*";
-                    if (modelData.urgent)
-                        workspaceStrn += "!";
-                    if (modelData.hasFullscreen)
-                        workspaceStrn += "F";
-                    return workspaceStrn;
+                        Theme.workspacesActiveColor;
+                    else if (modelData.urgent)
+                        Theme.workspacesUrgentColor;
+                    else
+                        Theme.primaryColor;
                 }
             }
         }

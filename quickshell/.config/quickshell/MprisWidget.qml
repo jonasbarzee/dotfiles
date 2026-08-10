@@ -21,7 +21,7 @@ BaseWidget {
     property string currentAlbum: currentPlayer ? currentPlayer.trackAlbum : ""
 
     visible: text !== ""
-    maxWidth: 300
+    maxWidth: Theme.mprisWidgetMaxWidth
     clickable: true
     onClicked: {
         if (currentPlayer.canControl && currentPlayer.canPlay && currentPlayer.canPause)

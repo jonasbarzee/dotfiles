@@ -8,9 +8,12 @@ QtObject {
         family: "JetBrainsMono Nerd Font",
         pixelSize: 15
     })
-    readonly property color statusBarColor: Qt.color("orange")
+    readonly property color statusBarColor: Qt.color("transparent")
     readonly property color primaryColor: Qt.color("black")
     readonly property color secondaryColor: Qt.color("white")
+
+    readonly property color workspacesActiveColor: Qt.color("gray")
+    readonly property color workspacesUrgentColor: Qt.color("orange")
 
     readonly property int radius: 5
     readonly property int spacing: 5
@@ -25,4 +28,7 @@ QtObject {
     readonly property int systemTrayIconHorizontalMargin: 10
     readonly property int systemTrayIconVerticalMargin: 3
     readonly property int systemTrayListSpacing: 5
+
+    readonly property int mprisWidgetMaxWidth: 300
+    readonly property int titleWidgetMaxWidth: 300 
 }
