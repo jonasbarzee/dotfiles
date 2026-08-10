@@ -6,6 +6,8 @@ import QtQuick
 import Quickshell.Services.SystemTray
 import Quickshell
 
+import "../core/"
+
 Rectangle {
     id: systemTrayWidget
     required property PanelWindow parentWindow

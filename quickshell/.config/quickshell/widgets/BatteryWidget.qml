@@ -3,6 +3,8 @@
 import QtQuick
 import Quickshell.Services.UPower
 
+import "../components/"
+
 BaseWidget {
     id: batteryWidget
     property bool altView: false

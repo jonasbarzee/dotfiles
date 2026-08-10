@@ -3,6 +3,9 @@
 import Quickshell.Services.Mpris
 import QtQuick
 
+import "../core/"
+import "../components/"
+
 BaseWidget {
     id: mprisWidget
     property MprisPlayer currentPlayer: {

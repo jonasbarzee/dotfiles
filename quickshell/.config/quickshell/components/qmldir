@@ -1,0 +1,4 @@
+module Components
+
+BaseWidget 1.0 BaseWidget.qml
+DebugBox 1.0 DebugBox.qml

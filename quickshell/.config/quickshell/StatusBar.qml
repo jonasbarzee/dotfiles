@@ -3,6 +3,10 @@
 import Quickshell
 import QtQuick
 
+import "./core/"
+import "./components/"
+import "./widgets/"
+
 Scope {
 
     Variants {

@@ -5,6 +5,9 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell.Hyprland
 
+import "../core/"
+import "../components/"
+
 BaseWidget {
     id: workspacesRoot
     implicitWidth: workspacesRow.width

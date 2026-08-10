@@ -2,6 +2,9 @@
 
 import QtQuick
 
+import "../core/"
+import "../components/"
+
 BaseWidget {
     id: clockWidget
     text: Qt.formatDateTime(Time.time, fmtStrn)

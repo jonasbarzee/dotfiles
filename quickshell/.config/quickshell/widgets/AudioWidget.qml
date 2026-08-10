@@ -4,6 +4,8 @@ import QtQuick
 import Quickshell.Io
 import Quickshell.Services.Pipewire
 
+import "../components/"
+
 BaseWidget {
     id: audioWidget
     required property bool showVol

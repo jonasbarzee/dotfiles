@@ -3,6 +3,8 @@
 import QtQuick
 import Quickshell.Io
 
+import "../components/"
+
 BaseWidget {
     id: cpuStatsWidget
     required property bool showTemp

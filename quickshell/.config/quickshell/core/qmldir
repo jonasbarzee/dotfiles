@@ -1,0 +1,4 @@
+module Core
+
+singleton Time 1.0 Time.qml
+singleton Theme 1.0 Theme.qml

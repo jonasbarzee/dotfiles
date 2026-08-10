@@ -4,6 +4,8 @@ import QtQuick
 import Quickshell.Networking
 import Quickshell.Io
 
+import "../components/"
+
 BaseWidget {
     id: networkConnWidget
     required property bool showNetworkName

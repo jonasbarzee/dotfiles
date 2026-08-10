@@ -3,6 +3,8 @@
 import Quickshell.Wayland
 import QtQuick
 
+import "../components/"
+
 BaseWidget {
     id: idleInhibitorButton
     required property var window

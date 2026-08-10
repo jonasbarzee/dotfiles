@@ -1,0 +1,16 @@
+module Widgets
+
+AudioWidget 1.0 AudioWidget.qml
+BatteryWidget 1.0 BatteryWidget.qml
+BrightnessWidget 1.0 BrightnessWidget.qml
+ClockWidget 1.0 ClockWidget.qml
+CPUStatsWidget 1.0 CPUStatsWidget.qml
+IdleInhibitorWidget 1.0 IdleInhibitorWidget.qml
+MprisWidget 1.0 MprisWidget.qml
+NetworkConnWidget 1.0 NetworkConnWidget.qml
+PowerProfileWidget 1.0 PowerProfileWidget.qml
+PowerWidget 1.0 PowerWidget.qml
+RAMUsageWidget 1.0 RAMUsageWidget.qml
+SystemTrayWidget 1.0 SystemTrayWidget.qml
+TitleWidget 1.0 TitleWidget.qml
+WorkspacesWidget 1.0 WorkspacesWidget.qml

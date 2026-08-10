@@ -1,6 +1,8 @@
 import QtQuick
 import Quickshell.Io
 
+import "../components/"
+
 BaseWidget {
     id: brightnessWidget
     property int currentBrightness: 0

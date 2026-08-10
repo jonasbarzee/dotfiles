@@ -3,6 +3,8 @@
 import QtQuick
 import Quickshell.Io
 
+import "../components/"
+
 BaseWidget {
     id: ramUsageWidget
     property int memoryTotal: 0  // all in kB
