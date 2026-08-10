@@ -6,21 +6,12 @@ import Quickshell.Services.UPower
 BaseWidget {
     id: powerProfileWidget
 
-    property int powerProfile: PowerProfiles.profile
-    property bool hasPerformanceProfile: PowerProfiles.hasPerformanceProfile
+    property int profile: PowerProfiles.profile
+    property bool hasPerf: PowerProfiles.hasPerformanceProfile
 
-    text: getIcon(powerProfile)
+    text: getIcon(profile)
     clickable: true
-    onClicked: {
-        powerProfile += 1;
-
-        if (hasPerformanceProfile && powerProfile > 2) {
-            powerProfile = 0;
-        }
-        if (!hasPerformanceProfile && powerProfile > 1) {
-            powerProfile = 0;
-        }
-    }
+    onClicked: hasPerf ? PowerProfiles.profile = (profile + 1) % 3 : PowerProfiles.profile = (profile + 1) % 2
 
     function getIcon(pwrProfile: int): string {
         switch (pwrProfile) {

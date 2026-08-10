@@ -12,8 +12,10 @@ Scope {
             id: statusBarWindow
 
             DebugBox {
+                visible: false
                 border.color: "purple"
             }
+
             required property var modelData
 
             screen: modelData
