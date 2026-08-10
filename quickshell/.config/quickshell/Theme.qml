@@ -11,10 +11,18 @@ QtObject {
     readonly property color statusBarColor: Qt.color("orange")
     readonly property color primaryColor: Qt.color("black")
     readonly property color secondaryColor: Qt.color("white")
+
     readonly property int radius: 5
     readonly property int spacing: 5
+
     readonly property int statusBarMargin: 5
     readonly property int statusBarHeight: 30
+
     readonly property int widgetTextHorizontalMargin: 10
     readonly property int widgetTextVerticalMargin: 0
+
+    readonly property int systemTrayHeight: 20
+    readonly property int systemTrayIconHorizontalMargin: 10
+    readonly property int systemTrayIconVerticalMargin: 3
+    readonly property int systemTrayListSpacing: 5
 }

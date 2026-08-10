@@ -6,17 +6,28 @@ import QtQuick
 import Quickshell.Services.SystemTray
 import Quickshell
 
-BaseWidget {
+Rectangle {
     id: systemTrayWidget
     required property PanelWindow parentWindow
-    implicitWidth: systemTrayList.width
+
+    color: Theme.primaryColor
+    radius: Theme.radius
+
+    anchors.verticalCenter: parent.verticalCenter
+
+    implicitWidth: systemTrayList.contentWidth + Theme.systemTrayIconHorizontalMargin
+    implicitHeight: Theme.systemTrayHeight
 
     ListView {
         id: systemTrayList
-        width: contentWidth
-        height: parent.height
+
+        anchors.fill: parent
+        anchors.leftMargin: Theme.systemTrayIconHorizontalMargin / 2
+        anchors.rightMargin: Theme.systemTrayIconHorizontalMargin / 2
+
         orientation: ListView.Horizontal
-        anchors.verticalCenter: parent.verticalCenter
+        spacing: Theme.systemTrayListSpacing
+
         model: SystemTray.items
 
         delegate: MouseArea {
@@ -28,11 +39,18 @@ BaseWidget {
             cursorShape: Qt.PointingHandCursor
 
             Image {
-                anchors.fill: parent
-                anchors.margins: 6
+                id: sysTrayIconImage
+
                 source: parent.modelData.icon
+                sourceSize.width: width
+                sourceSize.height: height
+
                 fillMode: Image.PreserveAspectFit
                 smooth: true
+
+                anchors.fill: parent
+                anchors.topMargin: Theme.systemTrayIconVerticalMargin / 2
+                anchors.bottomMargin: Theme.systemTrayIconVerticalMargin / 2
             }
 
             onClicked: mouse => {

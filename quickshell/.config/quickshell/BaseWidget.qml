@@ -37,6 +37,7 @@ Rectangle {
         color: Theme.secondaryColor
 
         // anchoring so that text eliding works correctly
+        anchors.verticalCenter: parent.verticalCenter
         anchors.left: parent.left
         anchors.right: parent.right
 
