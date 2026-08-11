@@ -7,13 +7,9 @@ import "../core/"
 Rectangle {
     id: root
 
-    DebugBox {
-        visible: false
-        border.color: "red"
-    }
-
     property bool clickable: false
     property int maxWidth: 0
+    property color baseColor: Theme.primaryColor
 
     property alias text: widgetText.text
     property alias cursorShape: widgetMouseArea.cursorShape
@@ -25,16 +21,21 @@ Rectangle {
     implicitHeight: widgetText.implicitHeight + Theme.widgetTextVerticalMargin
     width: maxWidth ? Math.min(implicitWidth, maxWidth) : implicitWidth
 
-    radius: Theme.radius
-    color: Theme.primaryColor
     anchors.verticalCenter: parent.verticalCenter
+
+    radius: Theme.radius
+
+    color: (clickable && widgetMouseArea.containsMouse) ? Theme.tertiaryColor : baseColor
+
+    Behavior on color {
+        ColorAnimation {
+            duration: Theme.colorHoverAnimationTime
+        }
+    }
 
     Text {
         id: widgetText
-        DebugBox {
-            visible: false
-            border.color: "blue"
-        }
+
         font: Theme.defaultFont
         color: Theme.secondaryColor
 
@@ -51,8 +52,12 @@ Rectangle {
 
     MouseArea {
         id: widgetMouseArea
+
         anchors.fill: parent
+
         enabled: root.clickable
+        hoverEnabled: true
+
         cursorShape: root.clickable ? Qt.PointingHandCursor : Qt.ArrowCursor
         onClicked: root.clicked()
     }

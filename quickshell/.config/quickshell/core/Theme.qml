@@ -11,9 +11,10 @@ QtObject {
     readonly property color statusBarColor: Qt.color("transparent")
     readonly property color primaryColor: Qt.color("black")
     readonly property color secondaryColor: Qt.color("white")
+    readonly property color tertiaryColor: Qt.color("coral")
 
-    readonly property color workspacesActiveColor: Qt.color("gray")
-    readonly property color workspacesUrgentColor: Qt.color("orange")
+    readonly property color workspacesActiveColor: Qt.color("coral")
+    readonly property color workspacesUrgentColor: Qt.color("red")
 
     readonly property int radius: 5
     readonly property int spacing: 5
@@ -31,4 +32,6 @@ QtObject {
 
     readonly property int mprisWidgetMaxWidth: 300
     readonly property int titleWidgetMaxWidth: 300 
+
+    readonly property int colorHoverAnimationTime: 150
 }

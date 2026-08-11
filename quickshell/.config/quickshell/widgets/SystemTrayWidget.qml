@@ -32,18 +32,26 @@ Rectangle {
 
         model: SystemTray.items
 
-        delegate: MouseArea {
+        delegate: Rectangle {
+            id: sysTrayItem
             required property var modelData
 
             width: height
             height: systemTrayList.height
-            acceptedButtons: Qt.LeftButton | Qt.RightButton
-            cursorShape: Qt.PointingHandCursor
+            radius: Theme.radius
+
+            color: sysTrayMouseArea.containsMouse ? Theme.tertiaryColor : "transparent"
+
+            Behavior on color {
+                ColorAnimation {
+                    duration: Theme.colorHoverAnimationTime
+                }
+            }
 
             Image {
                 id: sysTrayIconImage
 
-                source: parent.modelData.icon
+                source: sysTrayItem.modelData.icon
                 sourceSize.width: width
                 sourceSize.height: height
 
@@ -55,17 +63,24 @@ Rectangle {
                 anchors.bottomMargin: Theme.systemTrayIconVerticalMargin / 2
             }
 
-            onClicked: mouse => {
-                if (mouse.button === Qt.LeftButton) {
-                    modelData.activate();
-                } else if (mouse.button === Qt.RightButton) {
-                    // Using width - mouse.x and height - mouse.y so that the popup menu spawns in the correct place
-                    modelData.display(systemTrayWidget.parentWindow, systemTrayWidget.parentWindow.width - mouse.x, systemTrayWidget.parentWindow.height - mouse.y);
-                }
-            }
+            MouseArea {
+                id: sysTrayMouseArea
+                anchors.fill: parent
+                hoverEnabled: true
+                acceptedButtons: Qt.LeftButton | Qt.RightButton
+                cursorShape: Qt.PointingHandCursor
 
-            onWheel: wheel => {
-                modelData.scroll(wheel.angleDelta.y, false);
+                onClicked: mouse => {
+                    if (mouse.button === Qt.LeftButton) {
+                        sysTrayItem.modelData.activate();
+                    } else if (mouse.button === Qt.RightButton) {
+                        // Using width - mouse.x and height - mouse.y so that the popup menu spawns in the correct place
+                        sysTrayItem.modelData.display(systemTrayWidget.parentWindow, systemTrayWidget.parentWindow.width - mouse.x, systemTrayWidget.parentWindow.height - mouse.y);
+                    }
+                }
+                onWheel: wheel => {
+                    sysTrayItem.modelData.scroll(wheel.angleDelta.y, false);
+                }
             }
         }
     }

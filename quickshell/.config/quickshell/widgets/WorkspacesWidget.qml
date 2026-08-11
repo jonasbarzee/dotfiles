@@ -44,7 +44,7 @@ BaseWidget {
                 onClicked: if (!modelData.active)
                     modelData.activate()
                 text: name
-                color: {
+                baseColor: {
                     if (name == "")
                         return Theme.primaryColor;
 
