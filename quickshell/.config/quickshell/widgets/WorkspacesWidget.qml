@@ -19,20 +19,35 @@ BaseWidget {
 
         Repeater {
             id: workspacesRepeater
-            model: Hyprland.workspaces.values
+            model: Hyprland.workspaces
 
             delegate: BaseWidget {
                 id: workspaceInstance
                 required property HyprlandWorkspace modelData
 
-                property string name: !modelData.name.includes("special") ? modelData.name : modelData.name.split(":")[1][0]
-                property bool isSpecialActive: (workspacesRow.activeSpecialWorkspace === modelData.name)
+                property string name: {
+                    if (!modelData)
+                        return "";
+
+                    if (!modelData.name.includes("special"))
+                        return modelData.name;
+
+                    return modelData.name.split(":")[1][0];
+                }
+                property bool isSpecialActive: {
+                    if (name != "")
+                        return workspacesRow.activeSpecialWorkspace === modelData.name;
+                    return false;
+                }
 
                 clickable: true
                 onClicked: if (!modelData.active)
                     modelData.activate()
                 text: name
                 color: {
+                    if (name == "")
+                        return Theme.primaryColor;
+
                     if (modelData.active || isSpecialActive)
                         Theme.workspacesActiveColor;
                     else if (modelData.urgent)
