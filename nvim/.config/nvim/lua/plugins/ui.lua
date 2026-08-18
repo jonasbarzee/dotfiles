@@ -1,5 +1,4 @@
 return {
-
     {
         "folke/tokyonight.nvim",
         lazy = false,
@@ -9,10 +8,6 @@ return {
             style = "night",
             transparent = false, -- Set to true to remove background color
             terminal_colors = true,
-            styles = {
-                comments = { italic = true },
-                keywords = { italic = true },
-            },
         },
     },
     -- File Explorer

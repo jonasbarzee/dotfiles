@@ -1,9 +1,9 @@
 return {
--- Formatting
+    -- Formatting
     {
         "stevearc/conform.nvim",
-        event = { "BufWritePre" },     -- Load this plugin right before saving a file
-        cmd = { "ConformInfo" },       -- Gives you a handy command to check formatter status
+        event = { "BufWritePre" }, -- Load this plugin right before saving a file
+        cmd = { "ConformInfo" },   -- Gives you a handy command to check formatter status
         keys = {
             {
                 "<leader>f",
@@ -20,9 +20,9 @@ return {
                 typst = { "typstyle" },
                 python = { "ruff" },
                 -- You can easily add formatters for your other languages later!
-                -- c = { "clang-format" },
-                -- cpp = { "clang-format" },
-                -- lua = { "stylua" },
+                c = { "clang-format" },
+                cpp = { "clang-format" },
+                lua = { "stylua" },
             },
         },
     },
@@ -60,8 +60,8 @@ return {
             -- 2. Tell the tool installer what standalone binaries to fetch
             require("mason-tool-installer").setup({
                 ensure_installed = {
-                    "typstyle",     -- typst formatting
-                    "ruff",         -- python formatting
+                    "typstyle", -- typst formatting
+                    "ruff",     -- python formatting
                     -- You can easily add other formatters or linters here in the future!
                     -- "prettier",
                     -- "cppcheck",
@@ -73,7 +73,7 @@ return {
     },
 
     -- Utilities
-    { "echasnovski/mini.pick", version = false, config = true },
+    { "echasnovski/mini.pick", version = false,       config = true },
     { 'windwp/nvim-autopairs', event = "InsertEnter", config = true },
 
     -- Typst Preview
@@ -89,7 +89,7 @@ return {
 
     {
         'mrcjkb/rustaceanvim',
-        version = '^5',     -- Recommended
-        lazy = false,       -- This plugin is already lazy
+        version = '^5', -- Recommended
+        lazy = false,   -- This plugin is already lazy
     }
 }
