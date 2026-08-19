@@ -41,27 +41,45 @@ Scope {
                 spacing: Theme.spacing
 
                 IdleInhibitorWidget {
+                    visible: Config.showIdleInhib
                     window: statusBarWindow
                 }
                 AudioWidget {
+                    visible: Config.showAudio
                     showVol: false
                 }
                 NetworkConnWidget {
+                    visible: Config.showNetwork
                     showNetworkName: false
                     showSignalStrength: false
                 }
                 CPUStatsWidget {
+                    visible: Config.showCPU
                     showTemp: false
                 }
-                RAMUsageWidget {}
-                BrightnessWidget {}
-                PowerProfileWidget {}
-                BatteryWidget {}
-                ClockWidget {}
+                RAMUsageWidget {
+                    visible: Config.showRAM
+                }
+                BrightnessWidget {
+                    visible: Config.showBrightness
+                }
+                PowerProfileWidget {
+                    visible: Config.showPowerProfile
+                }
+                BatteryWidget {
+                    visible: Config.showBattery
+                }
+                ClockWidget {
+                    visible: Config.showClock
+                }
                 SystemTrayWidget {
+                    visible: Config.showSysTray
                     parentWindow: statusBarWindow
                 }
-                PowerWidget {}
+                SettingsWidget { }
+                PowerWidget {
+                    visible: Config.showPower
+                }
             }
 
             Row {
@@ -70,7 +88,9 @@ Scope {
                 anchors.horizontalCenter: parent.horizontalCenter
                 anchors.verticalCenter: parent.verticalCenter
 
-                TitleWidget {}
+                TitleWidget {
+                    visible: Config.showTitle
+                }
             }
 
             Row {
@@ -81,8 +101,12 @@ Scope {
                 anchors.leftMargin: Theme.statusBarMargin
                 spacing: Theme.spacing
 
-                WorkspacesWidget {}
-                MprisWidget {}
+                WorkspacesWidget {
+                    visible: Config.showWorkspaces
+                }
+                MprisWidget {
+                    visible: Config.showMpris
+                }
             }
         }
     }

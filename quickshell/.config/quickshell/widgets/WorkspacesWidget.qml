@@ -48,7 +48,7 @@ BaseWidget {
                     if (name == "")
                         return Theme.primaryColor;
 
-                    if (modelData.active || isSpecialActive)
+                    if (modelData == Hyprland.focusedWorkspace || isSpecialActive)
                         Theme.workspacesActiveColor;
                     else if (modelData.urgent)
                         Theme.workspacesUrgentColor;

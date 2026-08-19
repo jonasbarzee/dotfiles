@@ -14,3 +14,4 @@ RAMUsageWidget 1.0 RAMUsageWidget.qml
 SystemTrayWidget 1.0 SystemTrayWidget.qml
 TitleWidget 1.0 TitleWidget.qml
 WorkspacesWidget 1.0 WorkspacesWidget.qml
+SettingsWidget 1.0 SettingsWidget.qml

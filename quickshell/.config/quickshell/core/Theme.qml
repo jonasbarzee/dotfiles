@@ -17,10 +17,10 @@ QtObject {
     readonly property color workspacesUrgentColor: Qt.color("red")
 
     readonly property int radius: 5
-    readonly property int spacing: 5
+    readonly property int spacing: Config.statusBarSpacing
 
     readonly property int statusBarMargin: 5
-    readonly property int statusBarHeight: 30
+    readonly property int statusBarHeight: Config.statusBarHeight
 
     readonly property int widgetTextHorizontalMargin: 10
     readonly property int widgetTextVerticalMargin: 0
