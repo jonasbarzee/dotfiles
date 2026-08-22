@@ -11,7 +11,11 @@ return {
 			"qmljs",
 			"qmldir",
 			"markdown",
-			"markdown-inline",
+			"markdown_inline",
+			"html",
+			"html_tags",
+			"latex",
+			"yaml",
 		})
 	end,
 }

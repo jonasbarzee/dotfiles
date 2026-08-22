@@ -8,13 +8,12 @@ alias grep='grep --color=auto'
 
 export LANG=en_US.UTF-8
 export LC_ALL=en_US.UTF-8
-
 export TERM=xterm-kitty
 export EDITOR="nvim"
-
 export PATH="$PATH:~/.local/bin/"
 export PATH="$HOME/.local/share/supabase:$PATH"
 export PATH="$HOME/.cargo/bin:$PATH"
+export RIPGREP_CONFIG_PATH="$HOME/.ripgreprc"
 
 eval "$(starship init zsh)"
 eval "$(fnm env)"

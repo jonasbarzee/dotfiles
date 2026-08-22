@@ -7,10 +7,10 @@ return {
 	version = false,
 	cmd = "Pick",
 	keys = {
-		{
+		{ -- This picker is relying on ~/.ripgreprc to show all the files including hidden ones
 			"<leader>p",
 			"<cmd>Pick files<cr>",
-			desc = "Select a file",
+			desc = "Select file (including hidden)",
 		},
 		{
 			"<leader>h",

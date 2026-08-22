@@ -28,6 +28,9 @@ return {
 
 				-- spell checking
 				"misspell",
+
+				-- shell script
+				"shellcheck", -- linter
 			},
 		})
 	end,

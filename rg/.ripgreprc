@@ -1,0 +1,5 @@
+# Search hidden files
+--hidden
+
+# Exclude git files
+--glob=!.git/*

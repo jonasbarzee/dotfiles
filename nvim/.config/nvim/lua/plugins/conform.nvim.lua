@@ -17,6 +17,7 @@ return {
 	opts = {
 		formatters_by_ft = {
 			lua = { "stylua" },
+			qmljs = { "qmlformat" },
 			qml = { "qmlformat" },
 			json = { "prettierd" },
 			markdown = { "rumdl" },
