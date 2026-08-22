@@ -3,17 +3,17 @@
 -- MONITORS
 -- Setting monitor variable for laptop screen
 hl.monitor({
-    output = "eDP-1",
-    mode = "1920x1080@60",
-    position = "0x0",
-    scale = 1
+	output = "eDP-1",
+	mode = "1920x1080@60",
+	position = "0x0",
+	scale = 1,
 })
 -- Monitor rule for unplugging and plugging in random monitors
 hl.monitor({
-    output = "",
-    mode = "preferred",
-    position = "auto",
-    scale = 1
+	output = "",
+	mode = "preferred",
+	position = "auto",
+	scale = 1,
 })
 -- Source the monitors configuration file
 -- This is dependent on the nwg-displays program
@@ -31,65 +31,65 @@ hl.env("HYPRCURSOR_SIZE", 24)
 
 -- COMMANDS ON STARTUP
 hl.on("hyprland.start", function()
-    hl.exec_cmd("waybar")             -- status bar
-    hl.exec_cmd("waypaper --restore") -- wallpaper
-    hl.exec_cmd("nm-applet")          -- network manager
-    hl.exec_cmd("blueman-applet")     -- bluetooth manager
-    hl.exec_cmd("hyprsunset")         -- night light
-    hl.exec_cmd("hypridle")           -- idle lock daemon
-    hl.exec_cmd("swaync")             -- notification daemon
+	hl.exec_cmd("waybar") -- status bar
+	hl.exec_cmd("waypaper --restore") -- wallpaper
+	hl.exec_cmd("nm-applet") -- network manager
+	hl.exec_cmd("blueman-applet") -- bluetooth manager
+	hl.exec_cmd("hyprsunset") -- night light
+	hl.exec_cmd("hypridle") -- idle lock daemon
+	hl.exec_cmd("swaync") -- notification daemon
 end)
 
 -- LOOK AND FEEL
 hl.config({
-    general = {
-        gaps_in = 5,
-        gaps_out = 20,
-        border_size = 2,
+	general = {
+		gaps_in = 5,
+		gaps_out = 20,
+		border_size = 2,
 
-        col = {
-            active_border = "rgba(fb542baa)",
-            inactive_border = "rgba(595959aa)"
-        },
+		col = {
+			active_border = "rgba(fb542baa)",
+			inactive_border = "rgba(595959aa)",
+		},
 
-        resize_on_border = true,
-        layout = "dwindle",
-        allow_tearing = false
-    },
+		resize_on_border = true,
+		layout = "dwindle",
+		allow_tearing = false,
+	},
 
-    decoration = {
-        rounding = 5,
-        rounding_power = 2,
+	decoration = {
+		rounding = 5,
+		rounding_power = 2,
 
-        active_opacity = 1.0,
-        inactive_opacity = 0.95,
+		active_opacity = 1.0,
+		inactive_opacity = 0.95,
 
-        shadow = { enabled = false },
-        blur = { enabled = false }
-    },
+		shadow = { enabled = false },
+		blur = { enabled = false },
+	},
 
-    animations = { enabled = true },
-    dwindle = { preserve_split = true },
-    master = { new_status = "master" },
-    misc = { force_default_wallpaper = 1, disable_hyprland_logo = true },
+	animations = { enabled = true },
+	dwindle = { preserve_split = true },
+	master = { new_status = "master" },
+	misc = { force_default_wallpaper = 1, disable_hyprland_logo = true },
 
-    input = {
-        kb_layout = "us",
-        kb_variant = "",
-        kb_model = "",
-        kb_options = "",
-        kb_rules = "",
-        follow_mouse = 1,
-        sensitivity = 0,
+	input = {
+		kb_layout = "us",
+		kb_variant = "",
+		kb_model = "",
+		kb_options = "",
+		kb_rules = "",
+		follow_mouse = 1,
+		sensitivity = 0,
 
-        touchpad = { natural_scroll = false }
-    },
+		touchpad = { natural_scroll = false },
+	},
 })
 
 hl.gesture({
-    fingers = 3,
-    direction = "horizontal",
-    action = "workspace",
+	fingers = 3,
+	direction = "horizontal",
+	action = "workspace",
 })
 
 -- KEYBINDS
@@ -97,7 +97,7 @@ local mainMod = "ALT"
 local secondaryMod = "SUPER"
 
 -- Reload Hyprland config
-hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("hyprctl reload && notify-send \"Hyprland Config Reloaded\""))
+hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd('hyprctl reload && notify-send "Hyprland Config Reloaded"'))
 
 -- Screenshots for region, window, and entire monitor
 -- (requires slurp, grip, wl-clipboard, and hyprshot)
@@ -147,9 +147,9 @@ hl.bind(mainMod .. " + SHIFT + Tab", hl.dsp.focus({ workspace = "e-1" }))
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
 for i = 1, 10 do
-    local key = i % 10
-    hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
-    hl.bind(mainMod .. " + SHIFT +" .. key, hl.dsp.window.move({ workspace = i }))
+	local key = i % 10
+	hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
+	hl.bind(mainMod .. " + SHIFT +" .. key, hl.dsp.window.move({ workspace = i }))
 end
 
 -- Example special workspace (scratchpad)
@@ -161,14 +161,26 @@ hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 -- Laptop multimedia keys for volume and LCD brightness
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"),
-    { locked = true, repeating = true })
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),
-    { locked = true, repeating = true })
-hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),
-    { locked = true, repeating = true })
-hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),
-    { locked = true, repeating = true })
+hl.bind(
+	"XF86AudioRaiseVolume",
+	hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"),
+	{ locked = true, repeating = true }
+)
+hl.bind(
+	"XF86AudioLowerVolume",
+	hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),
+	{ locked = true, repeating = true }
+)
+hl.bind(
+	"XF86AudioMute",
+	hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),
+	{ locked = true, repeating = true }
+)
+hl.bind(
+	"XF86AudioMicMute",
+	hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),
+	{ locked = true, repeating = true }
+)
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"), { locked = true, repeating = true })
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"), { locked = true, repeating = true })
 
@@ -216,30 +228,30 @@ hl.animation({ leaf = "zoomFactor", enabled = true, speed = 7, bezier = "quick" 
 
 -- Example windowrules that are useful
 hl.window_rule({
-    -- Ignore maximize requests from all apps. You'll probably like this.
-    name = "suppress-maximize-events",
-    match = { class = ".*" },
-    suppress_event = "maximize"
+	-- Ignore maximize requests from all apps. You'll probably like this.
+	name = "suppress-maximize-events",
+	match = { class = ".*" },
+	suppress_event = "maximize",
 })
 
 hl.window_rule({
-    -- Fix some dragging issues with XWayland
-    name = "fix-xwayland-drags",
-    match = {
-        class = "^$",
-        title = "^$",
-        xwayland = true,
-        float = true,
-        fullscreen = false,
-        pin = false,
-    },
-    no_focus = true
+	-- Fix some dragging issues with XWayland
+	name = "fix-xwayland-drags",
+	match = {
+		class = "^$",
+		title = "^$",
+		xwayland = true,
+		float = true,
+		fullscreen = false,
+		pin = false,
+	},
+	no_focus = true,
 })
 
 -- Hyprland-run windowrule
 hl.window_rule({
-    name = "move-hyprland-run",
-    match = { class = "hyprland-run" },
-    move = "20 monitor_h-120",
-    float = true
+	name = "move-hyprland-run",
+	match = { class = "hyprland-run" },
+	move = "20 monitor_h-120",
+	float = true,
 })
