@@ -1,9 +1,7 @@
 // PowerProfileWidget.qml
 
-import QtQuick
-import Quickshell.Services.UPower
-
 import "../components/"
+import Quickshell.Services.UPower
 
 BaseWidget {
     id: powerProfileWidget
@@ -11,11 +9,7 @@ BaseWidget {
     property int profile: PowerProfiles.profile
     property bool hasPerf: PowerProfiles.hasPerformanceProfile
 
-    text: getIcon(profile)
-    clickable: true
-    onClicked: hasPerf ? PowerProfiles.profile = (profile + 1) % 3 : PowerProfiles.profile = (profile + 1) % 2
-
-    function getIcon(pwrProfile: int): string {
+    function getIcon(pwrProfile: int) : string {
         switch (pwrProfile) {
         case 0:
             return ""; // power saver
@@ -25,4 +19,8 @@ BaseWidget {
             return ""; // preformance
         }
     }
+
+    text: getIcon(profile)
+    clickable: true
+    onClicked: hasPerf ? PowerProfiles.profile = (profile + 1) % 3 : PowerProfiles.profile = (profile + 1) % 2
 }

@@ -1,30 +1,32 @@
 // WorkspacesWidget.qml
+// pragma ComponentBehavior: Bound
 
-pragma ComponentBehavior: Bound
-
+import "../components/"
+import "../core/"
 import QtQuick
 import Quickshell.Hyprland
 
-import "../core/"
-import "../components/"
-
 BaseWidget {
     id: workspacesRoot
+
     implicitWidth: workspacesRow.width
 
     Row {
         id: workspacesRow
+
         property string activeSpecialWorkspace: ""
+
         height: parent.height
 
         Repeater {
             id: workspacesRepeater
+
             model: Hyprland.workspaces
 
             delegate: BaseWidget {
                 id: workspaceInstance
-                required property HyprlandWorkspace modelData
 
+                required property HyprlandWorkspace modelData
                 property string name: {
                     if (!modelData)
                         return "";
@@ -37,12 +39,16 @@ BaseWidget {
                 property bool isSpecialActive: {
                     if (name != "")
                         return workspacesRow.activeSpecialWorkspace === modelData.name;
+
                     return false;
                 }
 
                 clickable: true
-                onClicked: if (!modelData.active)
-                    modelData.activate()
+                onClicked: {
+                    if (!modelData.active)
+                        modelData.activate();
+
+                }
                 text: name
                 baseColor: {
                     if (name == "")
@@ -56,15 +62,20 @@ BaseWidget {
                         Theme.primaryColor;
                 }
             }
+
         }
 
         // connects to Hyprland and executes the function on the 'event' signal being emitted
         Connections {
-            target: Hyprland
             function onRawEvent(event) {
                 if (event.name === "activespecial")
                     workspacesRow.activeSpecialWorkspace = event.data.split(",")[0];
+
             }
+
+            target: Hyprland
         }
+
     }
+
 }

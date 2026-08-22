@@ -1,3 +1,5 @@
+// DebugBox
+
 import QtQuick
 
 Rectangle {
@@ -14,4 +16,5 @@ Rectangle {
         font.pixelSize: 10
         text: parent.parent.width + "x" + parent.parent.height
     }
+
 }
