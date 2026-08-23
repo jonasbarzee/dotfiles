@@ -6,6 +6,7 @@ import QtQuick
 Rectangle {
     id: root
 
+    property bool debug: Config.debug
     property bool clickable: false
     property int maxWidth: 0
     property color baseColor: Theme.primaryColor
@@ -21,6 +22,10 @@ Rectangle {
     anchors.verticalCenter: parent.verticalCenter
     radius: Theme.radius
     color: (clickable && widgetMouseArea.containsMouse) ? Theme.tertiaryColor : baseColor
+
+    DebugBox {
+        visible: root.debug
+    }
 
     Text {
         id: widgetText

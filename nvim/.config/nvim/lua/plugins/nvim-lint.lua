@@ -10,30 +10,10 @@ return {
 	config = function()
 		local linter = require("lint")
 
-		-- Custom linter definition for qmllint
-		linter.linters.qmllint = {
-			name = "qmllint",
-			cmd = "qmllint",
-			stdin = false,
-			append_fname = true,
-			args = {},
-			stream = "both",
-			ignore_exitcode = true,
-			parser = require("lint.parser").from_errorformat("%f:%l:%c: %t%*[^:]: %m", {
-				source = "qmllint",
-				severities = {
-					e = vim.diagnostic.severity.ERROR,
-					w = vim.diagnostic.severity.WARN,
-					i = vim.diagnostic.severity.INFO,
-				},
-			}),
-		}
-
 		linter.linters_by_ft = {
 			sh = { "shellcheck" },
 			bash = { "shellcheck" },
-			qmljs = { "qmllint" },
-			qml = { "qmllint" },
+			txt = { "misspell" },
 		}
 
 		local lint_augroup = vim.api.nvim_create_augroup("lint", { clear = true })

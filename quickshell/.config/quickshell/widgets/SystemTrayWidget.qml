@@ -2,6 +2,7 @@
 // pragma ComponentBehavior: Bound
 
 import "../core/"
+import "../components/"
 import QtQuick
 import Quickshell
 import Quickshell.Services.SystemTray
@@ -16,6 +17,10 @@ Rectangle {
     anchors.verticalCenter: parent.verticalCenter
     implicitWidth: systemTrayList.contentWidth + Theme.systemTrayIconHorizontalMargin
     implicitHeight: Theme.systemTrayHeight
+
+    DebugBox {
+        visible: Config.debug
+    }
 
     ListView {
         id: systemTrayList
@@ -61,9 +66,9 @@ Rectangle {
                 cursorShape: Qt.PointingHandCursor
                 onClicked: (mouse) => {
                     if (mouse.button === Qt.LeftButton)
-                        sysTrayItem.modelData.activate();
+                    sysTrayItem.modelData.activate();
                     else if (mouse.button === Qt.RightButton)
-                        sysTrayItem.modelData.display(systemTrayWidget.parentWindow, systemTrayWidget.parentWindow.width - mouse.x, systemTrayWidget.parentWindow.height - mouse.y);
+                    sysTrayItem.modelData.display(systemTrayWidget.parentWindow, systemTrayWidget.parentWindow.width - mouse.x, systemTrayWidget.parentWindow.height - mouse.y);
                 }
                 onWheel: (wheel) => {
                     sysTrayItem.modelData.scroll(wheel.angleDelta.y, false);

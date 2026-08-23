@@ -4,6 +4,7 @@ import QtQuick
 pragma Singleton
 
 QtObject {
+    property bool debug: false
     property bool showMpris: true
     property bool showWorkspaces: true
     property bool showTitle: true

@@ -13,6 +13,11 @@ return {
 			desc = "Select file (including hidden)",
 		},
 		{
+			"<leader>b",
+			"<cmd>Pick buffers<cr>",
+			desc = "Select buffer",
+		},
+		{
 			"<leader>h",
 			"<cmd>Pick help<cr>",
 			desc = "Select a help entry",

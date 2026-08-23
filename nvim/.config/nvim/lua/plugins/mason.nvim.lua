@@ -23,12 +23,6 @@ return {
 				-- markdown
 				"rumdl", -- lsp, formatter, linter
 
-				-- qml
-				"qmlls", -- language server protocol
-
-				-- spell checking
-				"misspell",
-
 				-- shell script
 				"shellcheck", -- linter
 			},

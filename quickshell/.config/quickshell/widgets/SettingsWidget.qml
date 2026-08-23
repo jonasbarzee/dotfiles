@@ -28,6 +28,10 @@ BaseWidget {
             gravity: Edges.Bottom
         }
 
+        DebugBox {
+            visible: Config.debug
+        }
+
         ColumnLayout {
             id: popupContent
 
@@ -43,52 +47,24 @@ BaseWidget {
             }
 
             Repeater {
-                model: [{
-                    "label": "Workspaces",
-                    "key": "showWorkspaces"
-                }, {
-                    "label": "Media Player",
-                    "key": "showMpris"
-                }, {
-                    "label": "Title",
-                    "key": "showTitle"
-                }, {
-                    "label": "Idle Inhibitor",
-                    "key": "showIdleInhib"
-                }, {
-                    "label": "Audio",
-                    "key": "showAudio"
-                }, {
-                    "label": "Volume",
-                    "key": "showVolume"
-                }, {
-                    "label": "Network",
-                    "key": "showNetwork"
-                }, {
-                    "label": "CPU",
-                    "key": "showCPU"
-                }, {
-                    "label": "RAM",
-                    "key": "showRAM"
-                }, {
-                    "label": "Brightness",
-                    "key": "showBrightness"
-                }, {
-                    "label": "Power Profile",
-                    "key": "showPowerProfile"
-                }, {
-                    "label": "Battery",
-                    "key": "showBattery"
-                }, {
-                    "label": "Clock",
-                    "key": "showClock"
-                }, {
-                    "label": "System Tray",
-                    "key": "showSysTray"
-                }, {
-                    "label": "Power Button",
-                    "key": "showPower"
-                }]
+                model: [
+                { "label": "Workspaces", "key": "showWorkspaces" },
+                { "label": "Media Player", "key": "showMpris" },
+                { "label": "Title", "key": "showTitle" },
+                { "label": "Idle Inhibitor", "key": "showIdleInhib" },
+                { "label": "Audio", "key": "showAudio" },
+                { "label": "Volume", "key": "showVolume" },
+                { "label": "Network", "key": "showNetwork" },
+                { "label": "CPU", "key": "showCPU" },
+                { "label": "RAM", "key": "showRAM" },
+                { "label": "Brightness", "key": "showBrightness" },
+                { "label": "Power Profile", "key": "showPowerProfile" },
+                { "label": "Battery", "key": "showBattery" },
+                { "label": "Clock", "key": "showClock" },
+                { "label": "System Tray", "key": "showSysTray" },
+                { "label": "Power Button", "key": "showPower" },
+                { "label": "Debug", "key": "debug" }
+                ]
 
                 delegate: RowLayout {
                     required property var modelData
