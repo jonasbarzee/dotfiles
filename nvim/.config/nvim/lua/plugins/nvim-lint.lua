@@ -14,6 +14,7 @@ return {
 			sh = { "shellcheck" },
 			bash = { "shellcheck" },
 			txt = { "misspell" },
+			python = { "mypy" },
 		}
 
 		local lint_augroup = vim.api.nvim_create_augroup("lint", { clear = true })

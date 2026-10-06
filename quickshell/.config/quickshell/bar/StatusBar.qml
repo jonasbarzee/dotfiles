@@ -53,7 +53,7 @@ PanelWindow {
 
         CPUStatsWidget {
             visible: Config.showCPU
-            showTemp: false
+            showTemp: true
         }
 
         RAMUsageWidget {

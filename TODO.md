@@ -1,0 +1,2 @@
+- Add a blinking color or some notification for when you battery is low to the status bar
+- Add a color scheme to neovim or change the colors that neotree uses, it is difficult to see the text in the popups when you are deleting or moving a file

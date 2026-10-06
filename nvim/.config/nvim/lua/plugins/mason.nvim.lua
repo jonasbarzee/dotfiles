@@ -25,6 +25,19 @@ return {
 
 				-- shell script
 				"shellcheck", -- linter
+
+				-- python
+				"basedpyright", --language server protocol
+				"ruff", -- formatter
+				"mypy", -- linter
+				"pytest-language-server", -- lsp for pytest
+
+				-- typst
+				"tinymist", -- language server protocol
+				"typstyle", -- formatter
+
+				-- c++
+				"clangd",
 			},
 		})
 	end,

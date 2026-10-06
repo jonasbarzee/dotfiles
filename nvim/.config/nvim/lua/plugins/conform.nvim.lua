@@ -22,6 +22,9 @@ return {
 			lua = { "stylua" },
 			json = { "prettierd" },
 			markdown = { "rumdl" },
+			qml = { "qmlformat" },
+			python = { "ruff" },
+			typst = { "typstyle" },
 		},
 
 		default_format_opts = {
